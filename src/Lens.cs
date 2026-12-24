@@ -11,8 +11,8 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: System.Reflection.AssemblyTitle("Codex Lens")]
 [assembly: System.Reflection.AssemblyProduct("Codex Lens")]
-[assembly: System.Reflection.AssemblyVersion("0.2.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.2.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.2.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.2.2.0")]
 class Lens : Form {
     static readonly string Dir = AppDomain.CurrentDomain.BaseDirectory;
     static readonly string SourceDir=Path.Combine(Dir,"src");
@@ -31,7 +31,16 @@ class Lens : Form {
     int mode = 0, oldMode = 0;
     Rectangle[] places = new Rectangle[3];
     Point dragPoint;
+    Rectangle dragThreshold;
+    bool dragMoved;
     IntPtr lastWindow;
+    int lastPid;
+    string anchorState;
+    DateTime nextSearch;
+    delegate bool WindowVisitor(IntPtr window,IntPtr param);
+    [DllImport("user32.dll")] static extern bool EnumWindows(WindowVisitor visit,IntPtr param);
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h,uint command);
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h,int attr,out int value,int size);
     [StructLayout(LayoutKind.Sequential)] struct Rect {public int L,T,R,B;}
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr w);
@@ -71,7 +80,7 @@ class Lens : Form {
         menu.Items.Add("监控面板",null,(s,e)=>Send("mode:2"));
         menu.Items.Add("仅托盘",null,(s,e)=>SetMode(3));
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("让状态条重新跟随 Codex",null,(s,e)=>{anchored=true;Send("mode:1");});
+        menu.Items.Add("让状态条重新跟随 Codex",null,(s,e)=>{ResumeAnchor();Send("mode:1");});
         menu.Items.Add("显示与刷新设置",null,(s,e)=>Send("preferences"));
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("退出 Codex Lens",null,(s,e)=>CloseApp());
@@ -178,14 +187,23 @@ class Lens : Form {
             if(parts.Length==3&&int.TryParse(parts[1],out x)&&int.TryParse(parts[2],out y)){
                 int dpi=Dpi(Handle);var r=Bounds;
                 r.Size=new Size(Math.Max(230,Math.Min(860,x))*dpi/96,Math.Max(40,Math.Min(1000,y))*dpi/96+2);
-                if(mode==2||!anchored)r.Location=places[mode].Location;
+                if(!dragging&&(mode==2||!anchored))r.Location=places[mode].Location;
                 if(Bounds!=Fit(r))Bounds=Fit(r);
                 Follow();
             }return;
         }
-        if(msg=="drag"&&mode>0&&mode<3){dragging=true;dragPoint=PointToClient(Cursor.Position);if(mode==1)anchored=false;return;}
+        if(msg.StartsWith("drag:")&&mode>0&&mode<3){
+            var coords=msg.Split(':');int x,y;
+            if(coords.Length!=3||!int.TryParse(coords[1],out x)||!int.TryParse(coords[2],out y))return;
+            dragPoint=new Point(x,y);
+            if(!ClientRectangle.Contains(dragPoint))return;
+            // The pointer can already have moved when WebView delivers pointerdown.
+            var p=PointToScreen(dragPoint);var size=SystemInformation.DragSize;
+            dragThreshold=new Rectangle(p.X-size.Width/2,p.Y-size.Height/2,size.Width,size.Height);
+            dragging=true;dragMoved=false;timer.Interval=16;Follow();return;
+        }
         if(msg=="quit"){CloseApp();return;}
-        if(msg=="anchor"){anchored=true;Follow();return;}
+        if(msg=="anchor"){ResumeAnchor();return;}
         if(msg=="local"||msg=="smart"||msg=="refresh"||msg=="history"||msg=="other"||msg=="quota"||msg=="rescan"){
             if(testing&&msg!="other")return;
             Write(msg);
@@ -197,6 +215,7 @@ class Lens : Form {
         r.X=Math.Max(a.Left,Math.Min(a.Right-r.Width,r.Left));r.Y=Math.Max(a.Top,Math.Min(a.Bottom-r.Height,r.Top));return r;
     }
     void SetMode(int n){
+        if(mode!=n){dragging=false;timer.Interval=300;}
         if(mode!=3&&mode!=n){if(WindowState==FormWindowState.Normal)places[mode]=Bounds;oldMode=mode;}
         if(n==3){mode=3;Hide();Write("hide");return;}
         if(n!=mode){
@@ -213,25 +232,65 @@ class Lens : Form {
         Write("show");Follow();
     }
     protected override bool ShowWithoutActivation {get{return mode>0;}}
+    void ReportAnchor(string state){
+        if(anchorState==state)return;
+        anchorState=state;Send("anchorState:"+state);
+    }
+    void ResumeAnchor(){
+        dragging=false;timer.Interval=300;anchored=true;
+        anchorState=null;nextSearch=DateTime.MinValue;
+        Follow();
+    }
+    // Accept only visible desktop windows, never a minimized window or a floating tool.
+    bool Candidate(IntPtr h,out Rect r){
+        r=new Rect();
+        if(h==IntPtr.Zero||!IsWindowVisible(h)||IsIconic(h)||GetWindow(h,4)!=IntPtr.Zero||
+            !GetWindowRect(h,out r)||r.R-r.L<300||r.B-r.T<200)return false;
+        int pid;GetWindowThreadProcessId(h,out pid);
+        if(pid==0||pid==ownPid)return false;
+        if(h!=lastWindow||pid!=lastPid){
+            try{
+                using(var p=Process.GetProcessById(pid)){
+                    string name=p.ProcessName;
+                    if(!name.Equals("ChatGPT",StringComparison.OrdinalIgnoreCase)&&!name.Equals("Codex",StringComparison.OrdinalIgnoreCase))return false;
+                }
+            }catch{return false;}
+        }
+        int cloaked;
+        if(DwmGetWindowAttribute(h,14,out cloaked,4)==0&&cloaked!=0)return false;
+        lastWindow=h;lastPid=pid;return true;
+    }
+    bool LocateWindow(out Rect r){
+        IntPtr front=GetForegroundWindow();
+        if(Candidate(front,out r)||Candidate(lastWindow,out r))return true;
+        lastWindow=IntPtr.Zero;
+        // Lens usually has focus on a button click. Search in desktop Z order.
+        if(DateTime.UtcNow<nextSearch)return false;
+        nextSearch=DateTime.UtcNow.AddSeconds(1);
+        Rect found=new Rect();
+        EnumWindows((h,param)=>!Candidate(h,out found),IntPtr.Zero);
+        r=found;return lastWindow!=IntPtr.Zero;
+    }
     void Follow(){
         if(dragging){
-            if((Control.MouseButtons&MouseButtons.Left)!=0){var p=Cursor.Position;Location=new Point(p.X-dragPoint.X,p.Y-dragPoint.Y);timer.Interval=16;return;}
-            timer.Interval=300;dragging=false;Bounds=Fit(Bounds);if(mode<3)places[mode]=Bounds;return;
-        }
-        if(mode!=1||!anchored||testing)return;
-        IntPtr h=GetForegroundWindow();int pid;GetWindowThreadProcessId(h,out pid);
-        try{
-            if(pid!=ownPid&&h!=lastWindow){
-                using(var p=Process.GetProcessById(pid)){
-                    if(p.ProcessName.Equals("ChatGPT",StringComparison.OrdinalIgnoreCase)||p.ProcessName.Equals("Codex",StringComparison.OrdinalIgnoreCase))lastWindow=h;
-                }
+            var p=Cursor.Position;
+            if(dragMoved||!dragThreshold.Contains(p)){
+                dragMoved=true;
+                if(mode==1&&anchored){anchored=false;ReportAnchor("detached");}
+                Location=new Point(p.X-dragPoint.X,p.Y-dragPoint.Y);
             }
-        }catch{}
+            if((Control.MouseButtons&MouseButtons.Left)!=0)return;
+            timer.Interval=300;dragging=false;
+            if(dragMoved&&mode<3){Bounds=Fit(Bounds);places[mode]=Bounds;}
+        }
+        if(mode!=1||testing||minimized)return;
+        if(!anchored){ReportAnchor("detached");return;}
         Rect r;
-        if(lastWindow==IntPtr.Zero||!IsWindowVisible(lastWindow)||IsIconic(lastWindow)||!GetWindowRect(lastWindow,out r))return;
+        if(!LocateWindow(out r)){ReportAnchor("waiting");return;}
         int scale=Dpi(lastWindow);
         var target=Fit(new Rectangle(Math.Max(r.L+5,r.R-Width-156*scale/96),r.T+42*scale/96,Width,Height));
-        if(Location!=target.Location)SetWindowPos(Handle,IntPtr.Zero,target.X,target.Y,0,0,0x15);
+        bool moved=Location==target.Location||SetWindowPos(Handle,IntPtr.Zero,target.X,target.Y,0,0,0x15);
+        ReportAnchor(moved?"attached":"failed");
     }
     void LoadBounds(){
         try{

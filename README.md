@@ -2,14 +2,14 @@
 
 在 Windows 桌面上看 Codex 用量。**这次提问用了多少 Token？当前对话还剩多少上下文？最近一周哪个模型用得最多？** 状态条和统计中心分别回答这些问题。
 
-**[下载 Windows x64 版 · v0.2.1（38.6 MB）](https://github.com/Rex1987/Codex-Lens/releases/download/v0.2.1/CodexLens-0.2.1-Windows-x64.zip)**　·　[所有版本](https://github.com/Rex1987/Codex-Lens/releases)　·　[反馈问题](https://github.com/Rex1987/Codex-Lens/issues)
+**[下载 Windows x64 版 · v0.2.2（38.6 MB）](https://github.com/Rex1987/Codex-Lens/releases/download/v0.2.2/CodexLens-0.2.2-Windows-x64.zip)**　·　[所有版本](https://github.com/Rex1987/Codex-Lens/releases)　·　[反馈问题](https://github.com/Rex1987/Codex-Lens/issues)
 
 第三方工具，默认纯本地运行。无需向 Lens 提供密码、API Key 或登录文件。与 OpenAI 无隶属关系。
 
 ## 三步开始
 
 1. 用自己的账号打开 Codex 桌面端，发一条消息，让电脑上有一条本地会话记录。
-2. 下载上方的 **`CodexLens-0.2.1-Windows-x64.zip`**，右键选择「全部解压」。GitHub 页面上的 `Source code (zip)` 只含源码。
+2. 下载上方的 **`CodexLens-0.2.2-Windows-x64.zip`**，右键选择「全部解压」。GitHub 页面上的 `Source code (zip)` 只含源码。
 3. 打开解压后的文件夹，双击 **`CodexLens.exe`**。请保留旁边的 `src`、`runtime` 和 DLL 文件。首次打开会扫描本机已有的会话记录。
 
 适用于 Windows 10 / 11 x64，需要 .NET Framework 4.8 和 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。压缩包自带 Node.js，日常使用无需安装开发工具。程序未做代码签名，下载后可按文末方法校验。
@@ -20,12 +20,20 @@
 | --- | --- |
 | 刚才这条提问用了多少 Token | 切到「状态条」，点击「本轮」，查看缓存输入、非缓存输入、输出、工具调用和耗时 |
 | 当前对话离压缩还有多远 | 「统计中心 → 当前会话」查看上下文曲线和估算余量。能读取适用的压缩阈值时才显示这项估算 |
-| 后台的长任务跑得怎么样 | 在「监控面板 → 任务」中点选会话将它锁定，点「已锁定」恢复自动跟随 |
+| 后台的长任务跑得怎么样 | 在「监控面板 → 任务」中点选会话将它锁定，点「取消会话锁定」恢复自动切换 |
 | 哪些模型和项目用得最多 | 「模型分析」选择日期和来源，再点模型、项目、对话，展开某一轮查看提问摘要 |
 | 某一天的消耗为什么特别高 | 在「用量日历」点选日期，切换对话、模型和项目。还可以看全年热力图和一天中的高峰时段 |
 | 套餐还剩多少 | 「订阅额度」显示最近记录的额度和重置时间，留意快照时间 |
 
-拖动浮窗左侧的点阵可以调整位置。右键系统托盘图标可以恢复窗口跟随、打开设置或退出。**关闭主窗口会收进托盘**，要完全停止运行，请选「退出 Codex Lens」。
+### 状态条拖走了，怎么让它回来？
+
+展开状态条，点左下角的 **「恢复窗口跟随」**。也可以右键系统托盘图标，选择「让状态条重新跟随 Codex」。
+
+- 显示「已跟随窗口」时，移动 Codex 窗口，状态条会跟着走。拖动状态条左端的点阵可以再次分离。
+- 显示「等待 Codex 窗口」时，打开或还原 Codex，Lens 会自动重试。
+- 窗口跟随只影响位置。要让数据随当前对话切换，请点「取消会话锁定」。
+
+**从旧版升级**时，先右键托盘图标，选「退出 Codex Lens」。关闭主窗口只会收进托盘。将新版完整解压到新文件夹，再运行其中的程序。原有显示设置会保留。
 
 ## 三个容易混淆的数字
 
@@ -74,10 +82,10 @@ Codex Lens 由 [Rex1987](https://github.com/Rex1987) 维护，采用 **[Sustaina
 在下载目录打开 PowerShell，运行以下命令。
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath .\CodexLens-0.2.1-Windows-x64.zip).Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\CodexLens-0.2.2-Windows-x64.zip).Hash
 ```
 
-v0.2.1 的 SHA-256 应为 `BF7894CD71A5ED2E9F3D37D5FF7DAC06EB9D1C75F1E0FC30084DC588DEEAFFE8`。
+v0.2.2 的 SHA-256 应为 `86CDB9D0C9C031DFE5A1C14433E25076D16A48A0678574BCE26A4D970979EAA0`。
 
 <details>
 <summary>开发者查看源码、测试和重建方法</summary>

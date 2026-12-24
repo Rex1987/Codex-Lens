@@ -685,15 +685,21 @@ function strip(preview=false){
  }).join('')
  return `<div class="status floating">${preview?'':grab()}${s.pin&&!preview?ib('lock','pin','解锁，恢复自动跟随'):''}<div class="strip">${html}</div>${preview?'':ib('expand',s.open?'up':'down','会话详情')+ib('mode:0','chart','统计中心')+ib('mode:2','panel','监控面板')+ib('mode:3','tray','仅托盘')}</div>`
 }
+let anchorState='detached'
+function anchorControl(){
+ const labels={detached:'恢复窗口跟随',attached:'已跟随窗口',waiting:'等待 Codex 窗口',failed:'重试窗口跟随'}
+ const hints={detached:'将状态条吸附到 Codex 窗口，保留会话锁定',attached:'拖动左端点阵可分离状态条',waiting:'请打开或还原 Codex，状态条会自动跟随。点击可立即重试',failed:'无法移动状态条，点击重试'}
+ return btn('anchor',(anchorState==='attached'?icon('check',14):'')+labels[anchorState],'link',`aria-live="polite" data-tooltip="${hints[anchorState]}"`)
+}
 function panel(short=false){
  const x=current(),v=latest(x)
  const tab=short?s.focus===5?3:s.focus===3?2:s.focus===6?4:0:s.tab
  const content=tab===0?stats(x):tab===1?tasklist(true):tab===2?quota():tab===3?v?turnInfo(x,v,true):empty('暂无本轮用量'):line('今日 Token',num(sum(perDay(0),'t')))+group(perDay(0),'m').map(o=>line(o.n,fmt(o.v))).join('')
- return `<div class="floating panel"><div class="row">${short?'':grab()}<h2 class="grow prompt" data-tooltip="${x?.n||note()}">${tab===4?'今日用量':x?.n||'未识别会话'}</h2>${x||s.pin?btn('lock',icon(s.pin?'check':'pin',14)+(s.pin?'已锁定':'锁定'),'link'):''}${short?ib('expand','x','收起'):ib('mode:1','strip','状态条')+ib('mode:3','tray','仅托盘')}</div>
+ return `<div class="floating panel"><div class="row">${short?'':grab()}<h2 class="grow prompt" data-tooltip="${x?.n||note()}">${tab===4?'今日用量':x?.n||'未识别会话'}</h2>${x||s.pin?btn('lock',icon(s.pin?'check':'pin',14)+(s.pin?'取消会话锁定':'锁定会话'),'link'):''}${short?ib('expand','x','收起'):ib('mode:1','strip','状态条')+ib('mode:3','tray','仅托盘')}</div>
  <div class="row sub">${x?models[x.m]+' · '+state(x):note()}</div>
  ${short?'':tabs('tab',['会话','任务','额度','本轮'],s.tab)}
  <div class="body" style="margin-top:12px">${content}</div>
- <div class="rule spread">${tab===3&&x?btn('latest:'+x.id,'逐轮记录'+icon('right',14),'link'):short?btn('anchor','恢复跟随','link'):`<small>今日 ${fmt(sum(perDay(0),'t'),1)}</small>`}${ib('settings','gear','显示设置')}${btn('mode:0','统计中心 '+icon('out',14),'link active')}</div></div>`
+ <div class="rule spread">${short?anchorControl():''}${tab===3&&x?btn('latest:'+x.id,'逐轮记录'+icon('right',14),'link'):short?'':`<small>今日 ${fmt(sum(perDay(0),'t'),1)}</small>`}${ib('settings','gear','显示设置')}${btn('mode:0','统计中心 '+icon('out',14),'link active')}</div></div>`
 }
 function refreshSettings(){
  return card('数据刷新',line('账号查询',tabs('policy',['纯本地','智能刷新'],liveData.smart?1:0))+`<p class="sub">${liveData.smart?'查看额度时，如果本地快照超过 5 分钟未更新，将通过已登录的官方 Codex CLI 查询。手动刷新至少间隔 1 分钟，账号历史按需查询并缓存 30 分钟。':'仅使用本机 Codex 数据，不启动账号查询。切换到智能刷新后，查看额度时才会按需通过官方 Codex CLI 联网。'}</p>`+line('已索引会话',num(sessions.length))+line('日志读取异常',num(liveData.fail))+btn('rescan','重新检查日志','link'))
@@ -735,6 +741,7 @@ function route(a,v){
  case 'preferences':s.scope=s.mode;mode(0);s.setting=true;break
  case 'settings':if(!s.setting){s.scope=s.mode;mode(0);s.setting=true}else{s.setting=false;mode(s.scope)}break
  case 'policy':post(i?'smart':'local');return
+ case 'anchorState':anchorState=v;if(s.mode===1&&s.open)render();return
  case 'refresh':case 'history':case 'rescan':case 'quit':case 'anchor':post(a);return
  case 'reset':s.theme='dark';s.scope=s.mode;s.unit=1;s.metrics=[0,5,1,2];s.tones=[0,1,1,1];break
  case 'theme':s.theme=['auto','light','dark'][i];break
@@ -800,7 +807,7 @@ root.addEventListener('click',e=>{
  route(a,v)
  if(!e.detail)[...root.querySelectorAll('[data-a]')].find(t=>t.dataset.a===b.dataset.a)?.focus({preventScroll:true})
 })
-root.addEventListener('pointerdown',e=>{if(e.target.closest('.grip')&&e.button===0){e.preventDefault();post('drag')}})
+root.addEventListener('pointerdown',e=>{if(e.target.closest('.grip')&&e.button===0){e.preventDefault();post('drag:'+Math.round(e.clientX*devicePixelRatio)+':'+Math.round(e.clientY*devicePixelRatio))}})
 root.addEventListener('change',e=>{if(e.target.dataset.change)route(e.target.dataset.change,e.target.value)})
 root.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(s.setting)route('settings');else if(s.appearance)route('palette');else if(s.open)route('expand');else if(s.detail||s.model>=0||s.project>=0)route('back')}
@@ -833,7 +840,17 @@ function check(){
   test('page',4);test('view',1);test('view',2);test('page',0)
   if(sessions.length){test('detail',sessions[0].id);test('turn',0);test('back');test('task',sessions[0].id)}
   test('settings');test('scope',2);test('settings')
-  test('mode',1);test('stat',5);test('mode',2);test('tab',3);test('mode',0)
+  test('mode',1);test('stat',5)
+  const pin=s.pin
+  for(const state of ['detached','waiting','attached','failed']){
+   test('anchorState',state)
+   const b=root.querySelector('[data-a="anchor"]')
+   if(!b||!b.textContent.trim()||b.textContent.includes('undefined'))throw new Error('anchor '+state)
+   b.click()
+   if(s.pin!==pin)throw new Error('anchor changed pin')
+  }
+  if(pin){test('lock');if(s.pin)throw new Error('unlock')}
+  test('mode',2);test('tab',3);test('mode',0)
   post('smoke:OK pages='+done+' sessions='+sessions.length+' requests='+data.length+' active='+!!lookup.get(liveData.active))
  }catch(e){reportError(e.message)}
 }

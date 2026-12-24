@@ -39,7 +39,7 @@ function rpc(type,signal,exe=process.env.LENS_CODEX){
     send({id:2,method:methods[type],...(type==='quota'?{params:{excludeResetCreditDetails:true}}:{})})
    }else if(m.id===2)finish(null,m.result)
   })
-  send({id:1,method:'initialize',params:{clientInfo:{name:'codex_lens',title:'Codex Lens',version:'0.2.1'},capabilities:{experimentalApi:true}}})
+  send({id:1,method:'initialize',params:{clientInfo:{name:'codex_lens',title:'Codex Lens',version:'0.2.2'},capabilities:{experimentalApi:true}}})
  })
 }
 class Refresh{
