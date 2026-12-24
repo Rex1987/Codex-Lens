@@ -1,0 +1,860 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Codex Lens</title></head><body>
+<div id="clens2" lang="zh-CN" aria-label="Codex Lens"><div style="padding:50px;color:#bbb">Codex Lens　正在读取本地会话…</div></div>
+<style>
+#clens2{container-type:inline-size;width:100%;font:13px/1.5 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:left;isolation:isolate}
+#clens2 *{box-sizing:border-box}
+#clens2 .cl{--bg:light-dark(#f6f8fa,#111618);--paper:light-dark(#fff,#1b2124);--fg:light-dark(#18232b,#edf3f4);--mut:light-dark(#637080,#a2aeb9);--br:light-dark(#e2e7ec,#323d42);--lite:light-dark(#f0f3f6,#262f34);--ac:light-dark(#008571,#4ad5b7);--green:light-dark(#138569,#6ad5b3);--orange:light-dark(#b46019,#ffb16e);--tint:color-mix(in srgb,var(--ac) 10%,var(--paper));--shade:0 1px 2px #172a3906;--lift:0 14px 44px #0e222b16,0 2px 7px #0e222b0c;--radius:14px;color:var(--fg);background:var(--bg);border:1px solid var(--br);border-radius:17px;overflow:clip;position:relative}
+#clens2 :is(h1,h2,h3,p,small,b,strong){margin:0;padding:0;color:inherit;font-family:inherit;line-height:1.4}
+#clens2 h1{font-size:22px;letter-spacing:-.5px;font-weight:670}
+#clens2 h2{font-size:15px;font-weight:650}
+#clens2 h3{font-size:13px;font-weight:600}
+#clens2 small,#clens2 .sub{font-size:12px;color:var(--mut)}
+#clens2 b,#clens2 strong{font-weight:600}
+#clens2 :is(button,select,input){font:inherit;color:inherit;letter-spacing:inherit;line-height:1.4}
+#clens2 button{background:none;border:0;border-radius:8px;padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:normal;cursor:pointer;transition:background .12s;text-align:inherit}
+#clens2 button:hover{background:var(--lite);color:var(--fg)}
+#clens2 button:disabled{opacity:.4;cursor:default}
+#clens2 select,#clens2 input[type=date]{background:var(--paper);color:var(--fg);border:1px solid var(--br);border-radius:7px;padding:6px;max-width:100%;min-width:0}
+#clens2 input{accent-color:var(--ac)}
+#clens2 :is(button,input,select):focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+#clens2 svg{display:block;flex-shrink:0;max-width:100%}
+#clens2 .ico{display:inline-flex;padding:7px;color:var(--mut)}
+#clens2 .row,#clens2 .spread,#clens2 .tools,#clens2 .modes,#clens2 .tabs,#clens2 .brand{display:flex;align-items:center;gap:8px;min-width:0}
+#clens2 .spread{justify-content:space-between;flex-wrap:wrap}
+#clens2 .wrap{flex-wrap:wrap}
+#clens2 .grow{flex:1;min-width:0}
+#clens2 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:13px 20px;gap:12px;background:var(--paper);border-bottom:1px solid var(--br)}
+#clens2 .brand{font-weight:690;letter-spacing:-.65px;font-size:18px;gap:9px;white-space:nowrap}
+#clens2 .tools{justify-content:end;gap:4px}
+#clens2 .demo{font-size:11px;display:flex;align-items:center;gap:6px;color:var(--mut);margin-right:9px;white-space:nowrap}
+#clens2 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);flex-shrink:0}
+#clens2 .tabs,#clens2 .modes{background:var(--lite);border-radius:10px;padding:3px;gap:2px;width:fit-content;color:var(--mut)}
+#clens2 :is(.modes,.tabs) button{border-radius:7px;white-space:nowrap;padding:6px 12px;font-size:12px;gap:6px}
+#clens2 .modes button{padding:7px 14px;font-size:13px}
+#clens2 :is(.modes,.tabs) button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0d20261c;color:var(--fg);font-weight:600}
+#clens2 .modes [aria-pressed=true] svg{color:var(--ac)}
+#clens2 .shell{display:grid;grid-template-columns:164px minmax(0,1fr);min-height:660px}
+#clens2 aside{background:var(--paper);border-right:1px solid var(--br);display:flex;flex-direction:column;gap:3px;padding:20px 12px 14px}
+#clens2 aside button{width:100%;padding:10px 13px;gap:11px;justify-content:start;color:var(--mut);font-size:13px}
+#clens2 aside .group{font-size:11px;color:var(--mut);letter-spacing:.7px;padding:14px 13px 5px}
+#clens2 aside .group:first-child{padding-top:3px}
+#clens2 aside button[aria-pressed=true]{background:var(--tint);color:var(--ac);font-weight:600}
+#clens2 .badge{padding:1px 7px;font-size:11px;background:var(--lite);border-radius:6px;color:var(--mut);margin-left:auto}
+#clens2 aside .watch{margin-top:auto;padding:14px 8px 4px}
+#clens2 .watch button{padding:14px 0 5px;border-radius:0;border-top:1px solid var(--br);gap:9px}
+#clens2 .watch b{display:block;color:var(--fg);font-size:12px}
+#clens2 article{padding:21px 23px;min-width:0;display:flex;flex-direction:column;gap:15px;align-items:stretch}
+#clens2 .box{background:var(--paper);border:1px solid var(--br);border-radius:var(--radius);padding:17px 19px;box-shadow:var(--shade);min-width:0}
+#clens2 .pair{display:grid;grid-template-columns:1.05fr 1fr;gap:15px}
+#clens2 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:17px 0}
+#clens2 .kpi{padding:0 18px;min-width:0}
+#clens2 .kpi+.kpi{border-left:1px solid var(--br)}
+#clens2 .big{font-size:clamp(19px,2.55cqw,30px);font-weight:630;line-height:1.3;letter-spacing:-.7px;margin:6px 0;display:block;overflow-wrap:anywhere}
+#clens2 .delta{font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:3px;color:var(--mut)}
+#clens2 .delta svg{width:clamp(30px,5.6cqw,105px);height:20px;margin-left:auto}
+#clens2 .active{color:var(--ac)}
+#clens2 .mut{color:var(--mut)}
+#clens2 .small{font-size:12px}
+#clens2 .link{color:var(--mut);font-size:12px;gap:3px;padding:5px 6px}
+#clens2 .link:hover{color:var(--ac);background:var(--tint)}
+#clens2 .heading{margin-bottom:13px}
+#clens2 .chart{position:relative;height:178px;margin:10px 5px 0 0;padding:7px 0 23px 46px}
+#clens2 .chart .graph{width:100%;height:100%;position:relative}
+#clens2 .graph>svg{width:100%;height:100%;overflow:visible}
+#clens2 .gridline{position:absolute;left:0;right:0;border-top:1px dashed var(--br);pointer-events:none}
+#clens2 .axis{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap}
+#clens2 .gridline .axis{right:calc(100% + 8px);top:0;transform:translateY(-55%)}
+#clens2 .graph .pick{position:absolute;top:0;bottom:0;padding:0;border-radius:0;background:none}
+#clens2 .pick:hover,#clens2 .pick:focus-visible{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+#clens2 .tip{pointer-events:none;z-index:3;display:none;position:absolute;border-radius:8px;min-width:108px;padding:9px 12px;line-height:1.7;background:var(--paper);border:1px solid var(--br);box-shadow:var(--lift);font-size:12px}
+#clens2 .tip.on{display:block}
+#clens2 .bar{background:var(--lite);height:6px;border-radius:6px;overflow:hidden;margin-top:6px}
+#clens2 .bar i{height:100%;display:block;border-radius:6px;background:var(--ac)}
+#clens2 .rank{width:calc(100% + 12px);margin:0 -6px;display:block;padding:7px 6px;font-size:12px}
+#clens2 .rank .bar{height:5px}
+#clens2 .rank .spread{gap:4px}
+#clens2 .donuts{display:flex;align-items:center;gap:6%;justify-content:space-around;padding:12px 0 6px}
+#clens2 .donut{width:42%;max-width:169px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+#clens2 .hole{width:73%;height:73%;background:var(--paper);border-radius:50%;display:grid;place-content:center;text-align:center}
+#clens2 .hole b{font-size:clamp(18px,2.4cqw,28px);letter-spacing:-.5px}
+#clens2 .legend{flex:1;min-width:0}
+#clens2 .legend button{width:100%;justify-content:space-between;padding:9px 3px;font-size:12px;flex-wrap:wrap;gap:3px}
+#clens2 .line{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;flex-wrap:wrap}
+#clens2 .line+.line,#clens2 .tr+.tr{border-top:1px solid var(--br)}
+#clens2 .tr{width:100%;justify-content:start;border-radius:0;display:flex;gap:14px;flex-wrap:wrap;padding:14px 5px}
+#clens2 .tr .grow{flex-basis:130px}
+#clens2 .tr .num{min-width:76px;text-align:right}
+#clens2 .tr .num b,#clens2 .tr .grow b{display:block}
+#clens2 .tr .grow small{display:block;margin-top:4px}
+#clens2 .crumb{display:flex;align-items:center;gap:3px;color:var(--mut);flex-wrap:wrap}
+#clens2 .crumb button{padding:3px;font-size:12px}
+#clens2 .primary{background:var(--ac);color:var(--paper);font-weight:600}
+#clens2 .primary:hover{background:color-mix(in srgb,var(--ac) 92%,var(--fg));color:var(--paper)}
+#clens2 .stage{display:flex;flex-direction:column;align-items:center;min-height:600px;position:relative;background-color:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--mut) 19%,transparent) .85px,transparent .9px);background-size:18px 18px}
+#clens2 .switcher{padding:16px;align-self:flex-start;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#clens2 .floating{box-shadow:var(--lift);border:1px solid var(--br);background:var(--paper);border-radius:16px;max-width:calc(100% - 24px)}
+#clens2 .panel{margin:8px auto 35px;width:348px;padding:15px 18px}
+#clens2 .panel .tabs{width:100%;margin:14px auto}
+#clens2 .panel .tabs button{flex:1}
+#clens2 .panel .body{min-height:268px}
+#clens2 .panel .tr{flex-wrap:nowrap;gap:5px;padding:11px 3px}
+#clens2 .panel .tr .grow{flex-basis:100px}
+#clens2 .stage .menu{position:absolute;right:0;bottom:48px;z-index:4}
+#clens2 .stage .status+.menu{top:108px;bottom:auto;right:max(4px,calc(50% - 260px))}
+#clens2 .panel .tabs button{padding:7px 3px}
+#clens2 .stage .panel{position:relative}
+#clens2 .stage .panel .menu{top:40px;bottom:auto;right:-2px}
+#clens2 .stage .panel .menu button{justify-content:start}
+#clens2 .stage .panel .grip{touch-action:none;cursor:grab}
+#clens2 .stage .panel .grip:active{cursor:grabbing}
+#clens2 .panel .line{padding:9px 0}
+#clens2 .rule{border-top:1px solid var(--br);margin-top:12px;padding-top:10px}
+#clens2 .meter{height:9px;margin:10px 0}
+#clens2 .status{display:flex;align-items:center;flex-wrap:wrap;border-radius:14px;padding:4px;justify-content:center}
+#clens2 .status .strip{display:flex;align-items:center;flex-wrap:wrap;gap:0;padding:5px}
+#clens2 .strip span{display:flex;align-items:center;gap:6px;padding:2px 11px;font-weight:600}
+#clens2 .strip span+span{border-left:1px solid var(--br)}
+#clens2 .strip svg{color:var(--ac)}
+#clens2 .foot{display:flex;align-items:center;justify-content:flex-end;gap:9px;border-top:1px solid var(--br);background:var(--paper);margin-top:auto;width:100%;padding:7px 16px}
+#clens2 .menu{display:grid;gap:2px;width:216px;padding:8px;margin:10px 14px 12px auto;align-self:flex-end}
+#clens2 .menu button{justify-content:start;padding:10px}
+#clens2 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin:15px 0}
+#clens2 .heat button{padding:0;aspect-ratio:1;border-radius:3px;min-width:0}
+#clens2 .heat button:hover{outline:1px solid var(--mut)}
+#clens2 .config{max-width:700px;width:100%;margin:auto;display:grid;gap:14px;padding:22px}
+#clens2 .config .tr{padding:6px 0}
+#clens2 .config label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:34px}
+#clens2 [hidden]{display:none!important}
+@container(max-width:910px){
+#clens2 .shell{grid-template-columns:128px minmax(0,1fr)}
+#clens2 aside{padding:14px 7px}
+#clens2 aside button{padding:9px;gap:7px}
+#clens2 .watch svg{display:none}
+#clens2 article{padding:16px;gap:12px}
+#clens2 .box:not(.kpis){padding:14px}
+#clens2 .kpi{padding:0 11px}
+#clens2 .pair{gap:12px}
+#clens2 .top{padding:12px}
+#clens2 .modes button{padding:7px 10px}
+#clens2 .donuts{gap:9px}
+#clens2 .legend button{gap:3px;padding:8px 0}
+}
+@container(max-width:780px){
+#clens2 .top{grid-template-columns:1fr auto}
+#clens2 .modes{grid-row:2;grid-column:1/-1;width:100%}
+#clens2 .modes button{flex:1}
+#clens2 .shell{display:block}
+#clens2 aside{flex-direction:row;flex-wrap:wrap;padding:8px;border-right:none;border-bottom:1px solid var(--br)}
+#clens2 aside button{width:auto;flex:auto;justify-content:center;font-size:12px;padding:6px}
+#clens2 aside :is(.group,.watch,.badge){display:none}
+}
+@container(max-width:650px){
+#clens2 .modes svg,#clens2 aside svg{display:none}
+#clens2 .modes button{font-size:12px;padding:8px 2px}
+#clens2 .pair{grid-template-columns:minmax(0,1fr)}
+#clens2 .kpis{grid-template-columns:1fr 1fr;row-gap:16px}
+#clens2 .kpi:nth-child(3){border-left:none}
+#clens2 .kpi .big{font-size:22px}
+#clens2 .kpi .delta svg{width:45px}
+#clens2 .big{font-size:22px}
+#clens2 .legend button{padding:9px 2px}
+#clens2 .donuts{gap:6%;padding-top:0}
+#clens2 .tabs button{padding:6px 7px}
+#clens2 .tr{gap:7px}
+#clens2 article .tr .grow{flex-basis:100%}
+#clens2 .tr .num{text-align:left;min-width:64px;flex:auto}
+#clens2 .tr .chev{display:none}
+#clens2 .config{padding:12px}
+}
+@container(max-width:440px){
+#clens2 .brand{font-size:16px;gap:5px}
+#clens2 .demo{font-size:10px;margin:0}
+#clens2 .tools{gap:0}
+#clens2 article{padding:10px}
+#clens2 .tabs{flex-wrap:wrap}
+#clens2 .top{gap:6px;padding:10px 7px}
+#clens2 .switcher{padding:12px}
+#clens2 .panel{padding:12px}
+#clens2 .kpi{padding:0 9px}
+#clens2 .box:not(.kpis){padding:12px}
+#clens2 .delta svg{display:none}
+#clens2 .donut{width:39%}
+#clens2 .strip span{padding:4px 6px}
+#clens2 .config .tr .grow{flex-basis:90px}
+#clens2 .heat{gap:2px}
+}
+@media (pointer:coarse){#clens2 button:not(.pick,.heat button){min-height:44px}}
+
+#clens2 .cl{--bg:light-dark(#f6f6f9,var(--surface));--paper:light-dark(#fff,var(--surface2));--lite:light-dark(#eeeef4,var(--surface3));--fg:light-dark(#242530,#ededf1);--mut:light-dark(#646678,#aaaab9);--ac:light-dark(var(--ink),var(--glow));--br:color-mix(in srgb,var(--fg) 10%,var(--paper));--green:light-dark(#097b5e,#71cbb2);--orange:light-dark(#ae5316,#f3ba7b);--tint:color-mix(in srgb,var(--ac) 13%,var(--paper));--shade:0 2px 8px #06051305;--lift:0 18px 46px #0606151f,0 3px 6px #10101c12}
+#clens2 .cl .box{border-color:transparent;box-shadow:0 0 0 1px light-dark(#1c21400b,transparent)}
+#clens2 .cl .top{padding-block:14px}
+#clens2 .cl aside{border:0;padding-top:21px}
+#clens2 .cl aside .group{font-size:11px;letter-spacing:1px}
+#clens2 .cl aside button{font-weight:500}
+#clens2 .cl aside button[aria-pressed=true]{font-weight:620}
+#clens2 .cl .top .tools{gap:2px}
+#clens2 .cl .brand>svg{color:var(--ac)}
+#clens2 .cl .swatch{color:var(--ac);gap:5px;padding:6px;font-size:12px}
+#clens2 .cl .swatch .dot{width:13px;height:13px}
+#clens2 .cl .demo{gap:5px}
+#clens2 .cl .demo i{background:var(--mut)!important;width:5px;height:5px}
+#clens2 .cl .spread,#clens2 .cl .row{overflow-wrap:anywhere}
+#clens2 .cl .tabs,#clens2 .cl .modes{background:color-mix(in srgb,var(--fg) 6%,var(--bg))}
+#clens2 .cl :is(.tabs,.modes) button[aria-pressed=true]{background:light-dark(var(--paper),color-mix(in srgb,var(--fg) 9%,var(--paper)))}
+#clens2 .palettes{padding:12px 18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#clens2 .palettes button{background:var(--paper);color:var(--mut);font-size:12px;padding:7px 11px}
+#clens2 .palettes button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--fg)}
+#clens2 .palettes .dot{height:13px;width:13px}
+#clens2 article{gap:17px;padding-block:23px}
+#clens2 .top .tools{flex-wrap:nowrap}
+#clens2 .cl .big,#clens2 .tally{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.8px}
+#clens2 .calbox{padding:18px 20px 14px}
+#clens2 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#clens2 .weekday{text-align:center;color:var(--mut);font-size:12px;padding:3px 0 8px}
+#clens2 .daycell{border-radius:8px;min-height:64px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;gap:3px;padding:7px 10px;position:relative;min-width:0;background:color-mix(in srgb,var(--ac) var(--level),var(--paper));font-size:13px}
+#clens2 .daycell:hover{box-shadow:inset 0 0 0 1px var(--ac)}
+#clens2 .daycell[aria-pressed=true]{box-shadow:inset 0 0 0 1.8px var(--ac);background:var(--ac);color:var(--paper)}
+#clens2 .daycell b{font-size:14px;font-weight:570;letter-spacing:-.1px}
+#clens2 .daycell .dnum{display:flex;align-items:center;justify-content:space-between;gap:2px;opacity:.88;font-size:12px}
+#clens2 .daycell .today{font-size:10px}
+#clens2 .daycell.future{color:var(--mut);opacity:.52;background:var(--bg)}
+#clens2 .dnum i{height:5px;width:5px;background:currentColor;border-radius:50%}
+#clens2 .calbottom{margin-top:13px;font-size:12px;color:var(--mut)}
+#clens2 .grad{display:flex;gap:3px;align-items:center}
+#clens2 .grad i{width:14px;height:11px;border-radius:2px}
+#clens2 .half{display:grid;grid-template-columns:24px repeat(27,minmax(0,1fr));gap:4px;align-items:center;margin-top:16px}
+#clens2 .half span{font-size:10px;color:var(--mut);white-space:nowrap;text-align:left}
+#clens2 .half .tile{border-radius:3px;padding:0;aspect-ratio:1;min-height:0;width:100%}
+#clens2 .tile[aria-pressed=true],#clens2 .tile:hover{outline:1px solid var(--fg);outline-offset:1px}
+#clens2 .hrs{display:flex;gap:1.15%;align-items:end;height:186px;position:relative;margin:12px 0 22px;border-bottom:1px solid var(--br);background:repeating-linear-gradient(0deg,transparent 0,transparent calc(25% - 1px),var(--br) calc(25% - 1px),var(--br) 25%)}
+#clens2 .hrs button{position:relative;width:3.06%;display:block;height:100%;padding:0;min-width:0}
+#clens2 .hrs i{position:absolute;bottom:0;left:0;right:0;background:var(--ac);border-radius:4px 4px 0 0;opacity:.52}
+#clens2 .hrs button[aria-pressed=true] i,#clens2 .hrs button:hover i{opacity:1}
+#clens2 .hrs span{position:absolute;white-space:nowrap;color:var(--mut);font-size:11px;top:100%;left:50%;transform:translateX(-50%);padding-top:3px}
+#clens2 .prompt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+#clens2 .msg{width:100%;font-size:13px;padding:11px 13px;background:var(--bg);border-radius:9px;line-height:1.65;overflow-wrap:anywhere}
+#clens2 .scale{display:flex;border-radius:4px;overflow:hidden;gap:2px;height:8px;margin:14px 0}
+#clens2 .measure{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0}
+#clens2 .measure b{display:block;margin-top:4px}
+#clens2 .tally{font-size:29px;line-height:1.35;font-weight:630}
+#clens2 .cl .panel{width:368px}
+#clens2 .turnbox .line{padding-block:7px}
+#clens2 .turnbox .line+.line{border:0}
+#clens2 .run{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12px}
+#clens2 .run button{background:var(--tint);color:var(--ac)}
+#clens2 .rowstat{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:13px}
+#clens2 .rowstat b{display:flex;align-items:center;gap:4px}
+#clens2 .cl .status .strip{padding:2px;gap:0}
+#clens2 .cl .strip button{padding:8px 10px;font-weight:570;gap:5px}
+#clens2 .cl .strip button small{font-weight:400}
+#clens2 .cl .strip button[aria-pressed=true]{background:var(--tint);color:var(--ac)}
+#clens2 .strip button+button{margin-left:2px}
+#clens2 .ranklist{display:grid;gap:10px}
+#clens2 .compact .rank{margin-block:0}
+#clens2 .inline-detail{background:var(--bg);padding:12px 16px;border-radius:11px;margin:0 0 12px}
+#clens2 .inline-detail .msg{padding:0 0 10px}
+#clens2 .config .palettes{padding:4px;justify-content:start}
+#clens2 .config .palettes button{background:var(--bg)}
+#clens2 .panel .body{min-height:271px}
+#clens2 .stage .switcher{width:100%;justify-content:space-between}
+#clens2 .panel .rule{margin-top:10px}
+#clens2 .strip .pct{font-size:13px}
+#clens2 .cl .daystats .heading{margin-bottom:8px}
+#clens2 .daystats .tr{padding-block:11px}
+#clens2 .cl .daystats .tr .grow b{display:block}
+#clens2 .cl .daystats .tr .grow .bar{width:85%}
+#clens2 .cl .article-tab{padding:0}
+#clens2 .cl .turnbox .measure{font-size:13px}
+#clens2 .cl .measure small{font-size:11px}
+#clens2 .cl .kpi .big{font-size:clamp(18px,2.35cqw,28px)}
+@container(max-width:965px){
+#clens2 .cl .top{padding-inline:12px}
+#clens2 .cl .swatch em{display:none}
+#clens2 .cl .demo{margin-right:0}
+#clens2 .cl .modes button{padding-inline:9px}
+}
+@container(max-width:850px){
+#clens2 .cl .modes button{padding-inline:6px}
+#clens2 .cl .tools .ico{padding:5px}
+#clens2 .cl .daycell{padding:6px;min-height:55px}
+#clens2 .cl .daycell b{font-size:13px}
+}
+@container(max-width:650px){
+#clens2 .cl .daycell{padding:5px;min-height:54px;gap:5px;border-radius:6px}
+#clens2 .cl .daycell b{font-size:12px}
+#clens2 .cl .daycell .today{font-size:0}
+#clens2 .cl .daycell .today:before{content:"•";font-size:11px}
+#clens2 .cl .calgrid{gap:3px}
+#clens2 .cl .weekday{font-size:11px}
+#clens2 .cl .half{gap:2px;grid-template-columns:16px repeat(27,minmax(0,1fr))}
+#clens2 .cl .half .tile{border-radius:2px}
+#clens2 .cl .calbox{padding:9px}
+#clens2 .cl .config .tabs button{padding:7px}
+#clens2 .cl .half span{font-size:9px}
+#clens2 .cl .daystats .tr .grow{flex-basis:100px}
+#clens2 .cl .tr .num{flex:0 1 auto}
+}
+@container(max-width:485px){
+#clens2 .cl .daycell b{font-size:clamp(9px,2.75cqw,12px);letter-spacing:-.4px}
+#clens2 .cl .daycell{padding:4px 2px;align-items:center;min-height:47px}
+#clens2 .cl .daycell .dnum{font-size:11px}
+#clens2 .cl .daycell .dnum i{display:none}
+#clens2 .cl .calbottom{font-size:11px}
+#clens2 .cl .weekday{font-size:10px}
+#clens2 .cl .top{padding-inline:7px}
+#clens2 .cl .swatch svg,#clens2 .cl .tools .demo i{display:none}
+#clens2 .cl .top .tools{gap:0}
+#clens2 .cl .modes button{padding-inline:1px}
+#clens2 .cl .tabs button{padding:6px}
+#clens2 .cl .palettes{gap:5px}
+#clens2 .cl .panel .tabs button{padding-inline:2px}
+#clens2 .cl .half .tile{aspect-ratio:.58}
+#clens2 .cl .daystats .tr .grow{flex-basis:100%}
+#clens2 .cl .config .tr .grow{flex-basis:75px}
+#clens2 .cl .strip button{padding:6px}
+#clens2 .cl .strip button small{font-size:11px}
+}
+
+#clens2 .half>span{overflow:visible}
+#clens2 .half>span:nth-child(-n+28){font-size:11px}
+#clens2 .daycell.future{opacity:.68}
+#clens2 .cl .top .swatch{white-space:nowrap}
+#clens2 .daystats h2{font-size:15px}
+@container(max-width:520px){
+ #clens2 .half>span:nth-child(-n+28){font-size:10px}
+ #clens2 .tr .prompt{white-space:normal;overflow-wrap:anywhere}
+ #clens2 .cl .daycell .dnum{opacity:1}
+}
+
+html,body{margin:0;padding:0;background:#141419;scrollbar-width:thin;scrollbar-color:#8d899450 transparent}
+#clens2 .cl{border:none;border-radius:0;overflow-wrap:anywhere}
+#clens2 .shell{min-height:calc(100vh - 64px)}
+#clens2 .shell aside{position:sticky;top:0;height:calc(100vh - 4px);max-height:810px}
+#clens2 .cl .top{position:relative;z-index:2}
+#clens2 .cl .empty{padding:26px 12px;text-align:center;color:var(--mut)}
+#clens2 .cl .grip{cursor:move;font-size:18px;color:var(--mut);padding:4px;user-select:none}
+#clens2 .view1 .status,#clens2 .view1 .panel,#clens2 .view2 .panel{width:100%;max-width:none;margin:0;padding:13px 15px;box-shadow:none;border-radius:0;border:none}
+#clens2 .view1 .status{width:max-content;max-width:840px;padding:2px 4px;gap:1px;flex-wrap:nowrap}
+#clens2 .view1 .status .strip{flex-wrap:nowrap}
+#clens2 .view1 .status button{white-space:nowrap;padding:7px}
+#clens2 .view1 .panel{border-top:1px solid var(--br)}
+#clens2 .cl .panel .body{min-height:0}
+#clens2 .cl .msg{max-height:90px;overflow:auto}
+#clens2 .cl .tabs{flex-wrap:wrap}
+#clens2 .cl .tabs button{min-width:0}
+#clens2 .cl .panel h2{min-width:0}
+#clens2 .cl .panel .tr .grow{flex-basis:0}
+#clens2 .cl .view1 .strip button{gap:3px}
+#clens2 .cl .prompt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#clens2 .cl .strip button small{display:inline}
+#clens2 .cl .tr{overflow:hidden}
+#clens2 .cl .pick{cursor:crosshair}
+#clens2 .cl .clipped{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+#clens2 .cl select{max-width:min(100%,350px)}
+#clens2 .cl .kpi .big{font-size:clamp(18px,2.2cqw,30px)}
+#clens2 .cl .top .tools{gap:1px}
+#clens2 .cl .tools .link{white-space:nowrap}
+#clens2 .cl .daycell{min-width:0}
+#clens2 .cl .daycell b{overflow-wrap:anywhere}
+@container(max-width:900px){#clens2 .cl .tools em{display:none}}
+@container(max-width:780px){#clens2 .cl .shell aside{height:auto;position:relative}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('clens2')
+const icons={
+home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+model:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
+folder:'M3 5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18',
+chat:'M20 16a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2zM7 9h9M7 13h6',
+clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+live:'M2 12h5l3-9 4 18 3-9h5',tasks:'M3 6l1.5 1.5L7 5m3 1h11M3 12l1.5 1.5L7 11m3 1h11M3 18l1.5 1.5L7 17m3 1h11',
+quota:'M3 18a10 10 0 1 1 18 0H3M12 14l5-6M10.5 14a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0',
+gear:'M10 2h4l.6 2.5 2 .9L19 4l2 3-1.5 2.2.6 2.1 2 .7-.6 3.5-2.5.4-1.3 1.6.3 2.4-3.4 1.6-1.6-1.8h-2l-1.6 1.8L6 20l.3-2.5L5 16l-2.5-.5L2 12l2-.7.6-2.1L3 7l2-3 2.4 1.4 2-.9zM8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0',
+moon:'M20.8 14a9 9 0 1 1-11-11A8 8 0 0 0 20.8 14Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+strip:'M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 10v4m4-4v4m4-4v4',
+panel:'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M3 9h18m-7 0v12',
+tray:'M8 4h8M12 4v10m-4-4 4 4 4-4M3 13v6h18v-6',
+chart:'M4 20V11m7 9V4m7 16v-7',right:'M9 5l7 7-7 7',left:'m15 5-7 7 7 7',up:'m5 15 7-7 7 7',down:'m5 9 7 7 7-7',
+db:'M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0',
+out:'M5 19 19 5M8 5h11v11',x:'M6 6l12 12M6 18 18 6',dot:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 4v8h8',
+pin:'M7 3h10l-2 4 1 5 3 3H5l3-3 1-5zM12 15v6',check:'m4 13 5 5L20 6',back:'M20 12H4m7-7-7 7 7 7',
+cal:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16',more:'M5 12h.1m6.9 0h.1m6.9 0h.1'
+}
+const icon=(k,w=16)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${k==='more'?3.6:1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`
+const logo=`<svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="var(--ac)"/><g stroke="var(--paper)" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M20.5 7.7a9 9 0 1 0 2.2 11.9"/><path d="M12 18.7a5 5 0 1 0-.8-6.6"/><path d="m17 13 5-5"/></g></svg>`
+const modes=['统计中心','状态条','监控面板','仅托盘'], mi=['chart','strip','panel','tray']
+const nav=['用量总览','模型分析','项目分析','对话记录','用量日历','当前会话','任务列表','订阅额度'], ni=['home','model','folder','chat','cal','live','tasks','quota']
+
+const smoke=false
+if(smoke)window.addEventListener('error',e=>window.chrome.webview.postMessage("smoke:FAIL "+e.message+' '+e.lineno))
+const host=window.chrome.webview,post=x=>host.postMessage(x)
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const pad=n=>String(n).padStart(2,'0'),floor=Math.floor
+const serial=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
+let today=new Date(),year=today.getFullYear()
+const date=i=>new Date(today.getFullYear(),today.getMonth(),today.getDate()-i)
+const day=i=>pad(date(i).getMonth()+1)+'/'+pad(date(i).getDate()),iso=i=>date(i).getFullYear()+'-'+day(i).replace('/','-')
+const clock=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())}
+const stamp=ms=>ms?new Date(ms).toLocaleString('zh-CN',{hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'
+const offset=ms=>serial(today)-serial(new Date(ms))
+const sum=(a,k)=>a.reduce((x,y)=>x+y[k],0),rate=a=>sum(a,'c')/Math.max(1,sum(a,'t')-sum(a,'o')),pct=n=>Number.isFinite(n)?(100*n).toFixed(1)+'%':'—',num=n=>n==null?'—':n.toLocaleString('en-US'),fixed=(v,d=2)=>String(+v.toFixed(d))
+const defaults={mode:0,page:0,hourFilter:-1,range:30,start:29,end:0,theme:'dark',unit:1,metrics:[0,5,1,2],tones:[0,1,1,1],appearance:false,scope:0,view:0,metric:0,cut:0,hour:today.getHours(),pin:'',tab:0,chart:0,key:'t',model:-1,project:-1,detail:null,limit:10,turn:-1,focus:0,setting:false,open:false,day:0}
+let s={...defaults},trail=[],future=[],data=[],sessions=[],models=[],projects=[],lookup=new Map(),liveData={},ready=false,oldPanel='',maxDay=29,firstYear=year,wire=[],hostView=0
+const prefs=()=>Object.fromEntries(['theme','unit','metrics','tones','tab'].map(k=>[k,s[k]]))
+function applyPrefs(raw){
+ try{
+ const a=JSON.parse(raw)
+ if(['light','dark','auto'].includes(a.theme))s.theme=a.theme
+ if([0,1,2].includes(a.unit))s.unit=a.unit
+ if([0,1,2,3].includes(a.tab))s.tab=a.tab
+ if(Array.isArray(a.tones)&&a.tones.length===4&&a.tones.every(i=>Number.isInteger(i)&&i>=0&&i<5))s.tones=a.tones
+ if(Array.isArray(a.metrics)&&a.metrics.length>0&&a.metrics.length<=5&&a.metrics.every(i=>Number.isInteger(i)&&i>=0&&i<=7))s.metrics=a.metrics
+ }catch{}
+}
+function reg(a,v){let i=a.indexOf(v);if(i<0)i=a.push(v)-1;return i}
+function load(rows){
+ today=new Date();year=today.getFullYear()
+ sessions=[];lookup.clear();data=[]
+ for(const raw of rows){
+ const p=reg(projects,esc(raw.project)),m=reg(models,esc(raw.model))
+ const x={...raw,n:esc(raw.name),p,m,d:offset(raw.at),hour:new Date(raw.at).getHours(),turns:raw.turns.map(v=>({...v,q:esc(v.q||'未记录提问 · '+clock(v.at)),model:esc(v.model)}))}
+ lookup.set(x.id,x);if(!x.aux)sessions.push(x)
+ for(const v of raw.samples)data.push({...v,id:x.id,p,m:reg(models,esc(v.model)),d:offset(v.at),hour:new Date(v.at).getHours()})
+ }
+ maxDay=data.reduce((a,v)=>Math.max(a,v.d),0)
+ firstYear=date(maxDay).getFullYear()
+ if(s.range===-2)s.start=maxDay
+ data.sort((a,b)=>b.at-a.at)
+}
+function aggregate(rows){
+ const map=new Map()
+ for(const v of rows){
+ const x=lookup.get(v.id)
+ if(!x)continue
+ let it=map.get(v.id)
+ if(!it){it={...x,t:0,r:0,c:0,o:0,at:v.at,modelList:new Set()};map.set(v.id,it)}
+ it.at=Math.max(it.at,v.at);it.modelList.add(models[v.m])
+ for(const k of ['t','r','o','c'])it[k]+=v[k]
+ }
+ return [...map.values()].sort((a,b)=>b.at-a.at)
+}
+const current=()=>lookup.get(s.pin||liveData.active)
+const latest=x=>x?.turns.at(-1)
+const ratio=x=>x?.win>0&&x.ctx!=null?x.ctx/x.win:NaN
+const note=()=>s.pin?'锁定的会话已不可用':liveData.unknown?'暂时无法读取会话路由':liveData.active?'正在定位当前会话日志':'当前页面没有可识别的本地会话'
+const empty=t=>`<div class="empty">${t}</div>`
+const pick=()=>`<select aria-label="监控会话" data-change="thread"><option value="" ${!s.pin?'selected':''}>自动跟随</option>${sessions.map(x=>`<option value="${x.id}" ${x.id===s.pin?'selected':''}>${x.n.slice(0,45)} · ${day(x.d)} · ${x.id.slice(-5)}</option>`).join('')}</select>`
+const turns=x=>x.turns
+const running=x=>!!x&&x.state==='执行中'&&Date.now()-x.at<3600000
+const state=x=>x.state==='执行中'&&!running(x)?'未见结束记录':x.state
+const duration=t=>pad(floor(t/60))+':'+pad(t%60)
+const dur=v=>v.end?duration(Math.max(0,floor((v.end-v.at)/1000))):v.state==='执行中'&&Date.now()-v.last<3600000?duration(Math.max(0,floor((Date.now()-v.at)/1000))):'—'
+
+function fmt(n,u=s.unit){if(u===2)return num(n);if(!u)return n>=1e8?fixed(n/1e8)+' 亿':n>=1e4?fixed(n/1e4,n>=1e6?1:2)+' 万':num(n);return n>=1e9?fixed(n/1e9)+'B':n>=1e6?fixed(n/1e6)+'M':n>=1e3?fixed(n/1e3,1)+'K':num(n)}
+const col=['var(--ac)','light-dark(#318998,#6abcd1)','light-dark(#a57941,#deb074)','light-dark(#ac6686,#d48eae)','light-dark(#7887b8,#8399c7)','light-dark(#41886c,#87c6a2)']
+const btn=(a,t,c='',extra='')=>`<button type="button" data-a="${a}" class="${c}" ${extra}>${t}</button>`
+const ib=(a,i,t)=>btn(a,icon(i,17),'ico',`aria-label="${t}" data-tooltip="${t}"`)
+const tabs=(a,labels,v)=>`<div class="tabs">${labels.map((t,i)=>btn(a+':'+i,t,'',`aria-pressed="${i===v}"`)).join('')}</div>`
+const dot=(c='var(--ac)')=>`<i class="dot" style="background:${c}"></i>`
+const bar=(n,c='var(--ac)',x='')=>`<div class="bar ${x}"><i style="width:${Math.min(100,n*100)}%;background:${c}"></i></div>`
+const line=(a,b)=>`<div class="line"><span class="mut">${a}</span><b>${b}</b></div>`
+const header=(a,b='')=>`<div class="spread heading"><h2>${a}</h2>${b}</div>`
+const card=(a,b,c='')=>`<section class="box">${header(a,c)}${b}</section>`
+const link=(a,t='查看全部')=>btn(a,t+icon('right',13),'link')
+const field=(a,b)=>`<div class="num"><b>${b}</b><small>${a}</small></div>`
+const ring=(v,w=34)=>`<svg width="${w}" height="${w}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--lite)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="${v>.8?'var(--orange)':'var(--ac)'}" stroke-linecap="round" stroke-width="4" stroke-dasharray="${v*100.53} 101" transform="rotate(-90 20 20)"/></svg>`
+const sources=['全部来源','主任务','子代理','自动审核','桌面辅助']
+const scopeFilter=a=>a.filter(r=>!s.origin||r.source===sources[s.origin])
+const describe=a=>[...new Set(a.map(v=>v.source).filter(Boolean))].join(' · ')
+function sourceBar(){
+ return `<div class="spread"><span class="sub">本机用量 · 一条消息可能产生多次模型请求</span>${tabs('origin',sources,s.origin||0)}</div>`
+}
+function missingModels(a){
+ if(s.origin)return ''
+ if(!liveData.observed)return '<div class="sub">运行日志不可用，无法检查缺少用量的模型。</div>'
+ const known=new Set(a.map(x=>models[x.m])),activity=new Map()
+ for(const item of liveData.observed){
+  const d=offset(item.at),m=esc(item.model)
+  if(d>s.start||d<s.end||known.has(m))continue
+  activity.set(m,(activity.get(m)||0)+1)
+ }
+ const rows=[...activity].map(([m,n])=>line(m,n+' 个运行轮次 · Token 未知')).join('')
+ return (rows?card('仅发现运行记录',rows+'<p class="sub">运行日志只确认模型活动，没有可核实的请求用量。这些轮次不加入 Token 合计，也不等于官方消息数。</p>'):'')+(liveData.desktop?'':'<small>桌面辅助日志不可用，本机统计可能不完整。</small>')
+}
+const aDay=()=>data.filter(r=>r.d>=s.end&&r.d<=s.start)
+const by=(a,k)=>a.filter(x=>(s.hourFilter===-1||x.hour===s.hourFilter)&&(s.model<0||x.m===s.model)&&(s.project<0||x.p===s.project))
+
+function group(a,k,field='t'){return (k==='m'?models:projects).map((n,i)=>{const list=a.filter(x=>x[k]===i);return {i,n,list,v:sum(list,field)}}).filter(o=>o.list.length).sort((a,b)=>b.v-a.v)}
+function series(a,k){return Array.from({length:s.start-s.end+1},(_,i)=>{const d=s.start-i,b=a.filter(x=>x.d===d);return {l:day(d),v:k==='rate'?100*rate(b):sum(b,k),d}})}
+function path(arr){return arr.map((v,i)=>`${i?'L':'M'}${arr.length===1?50:i*100/(arr.length-1)} ${v}`).join(' ')}
+function spark(a,c){const min=Math.min(...a),w=Math.max(...a)-min||1;return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path(a.map(n=>90-80*(n-min)/w))}" fill="none" stroke="${c}" vector-effect="non-scaling-stroke" stroke-width="1.5" stroke-linejoin="round"/></svg>`}
+function kpis(a,compare=false){
+const base=compare&&s.start*2-s.end+1<=maxDay?data.filter(r=>r.d>s.start&&r.d<=s.start*2-s.end+1):[]
+return `<div class="box kpis">${['t','r','rate','o'].map((k,i)=>{
+const calc=d=>i===2?rate(d):sum(d,k),v=calc(a),prev=calc(base),delta=prev?v/prev-1:0
+return `<div class="kpi"><div class="row sub">${icon(['model','live','db','out'][i],14)}${['Token 总量','请求次数','缓存命中率','输出 Token'][i]}</div><strong class="big">${i===2?pct(v):i===1?num(v):fmt(v)}</strong><div class="delta">${prev?`<span class="${delta>0?'active':'mut'}">${delta>0?'↗':'↘'} ${pct(Math.abs(delta))}</span> 较上期`:['输入 + 输出','模型调用','缓存 / 输入','含推理'][i]}${s.start>s.end?spark(series(a,k).map(p=>p.v).slice(-15),col[[0,1,0,3][i]]):''}</div></div>`
+}).join('')}</div>`}
+function plot(points,opt={}){
+const peak=Math.max(...points.map(x=>x.v),1),unit=10**floor(Math.log10(peak)),max=opt.max||Math.ceil(peak/unit*2)*unit/2
+const ax=n=>opt.pc?fixed(n,1)+'%':fmt(n,1),x=i=>points.length===1?50:i*100/(points.length-1),y=n=>100-100*n/max
+const ys=points.map(p=>y(p.v)),p=path(ys),n=points.length,fall=opt.max?(opt.cap||0)/max:0
+const lines=[0,1,2,3,4].map(i=>`<div class="gridline" style="bottom:${i*25}%"><span class="axis">${ax(max*i/4)}</span></div>`).join('')
+const ticks=Math.min(n,root.clientWidth<485?4:7)
+const labels=Array.from({length:ticks},(_,j)=>{let i=ticks===1?0:Math.round(j*(n-1)/(ticks-1));return `<span class="axis" style="top:calc(100% + 7px);left:${x(i)}%;transform:translateX(-${x(i)}%)">${points[i].l}</span>`}).join('')
+const picks=points.map((item,i)=>{const l=x(i),z=50/Math.max(1,n-1),val=opt.pc?ax(item.v):num(item.v)+(opt.requests?' 次':' Tokens'),txt=item.l+' · '+val
+return `<button type="button" class="pick" data-a="${item.d!=null?'date:'+item.d:'inspect:'+i}" style="left:${Math.max(0,l-z)}%;right:${Math.max(0,100-l-z)}%" data-x="${l}" data-y="${ys[i]}" data-label="${item.l}" data-value="${val}" aria-label="${txt}"></button>`}).join('')
+return `<div class="chart"><div class="graph">${lines}${labels}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:relative"><defs><linearGradient id="clg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ac)" stop-opacity=".23"/><stop offset="1" stop-color="var(--ac)" stop-opacity=".012"/></linearGradient></defs>${n>1?`<path d="${p} L100 100H0Z" fill="url(#clg)"/><path d="${p}" fill="none" stroke="var(--ac)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`:''}${fall?`<path d="M0 ${100-100*fall} H100" stroke="var(--orange)" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-dasharray="5 4"/>`:''}</svg><i class="dot" style="position:absolute;left:${x(n-1)}%;top:${ys[n-1]}%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--paper)"></i>${picks}<div class="tip" aria-live="polite"></div></div></div>`}
+function trend(a){
+ const k=['t','o','r'][s.chart]
+ const pts=s.start===s.end?Array.from({length:12},(_,i)=>({l:pad(2*i)+':00',v:sum(a.filter(v=>floor(v.hour/2)===i),k)})):series(a,k)
+ return `<section class="box"><div class="spread"><div class="row"><h2>用量趋势</h2><small>${day(s.start)} – ${day(s.end)}</small></div>${tabs('chart',['总量','输出','请求'],s.chart)}</div>${plot(pts,{requests:k==='r'})}</section>`}
+function overview(a){
+ let mg=group(a,'m'),pg=group(a,'p'),total=sum(a,'t'),f=0
+ const ranks=mg.slice(0,6).map(g=>btn('model:'+g.i,`<div class="spread"><span>${g.n} <small> · ${describe(g.list)}</small></span><b>${fmt(g.v)}</b></div>${bar(g.v/Math.max(1,total),col[g.i%col.length])}`,'rank')).join('')
+ const stops=pg.map(g=>{const from=f;f+=100*g.v/Math.max(1,total);return `${col[g.i%col.length]} ${from}% ${Math.max(from,f-.45)}%,var(--paper) ${Math.max(from,f-.45)}% ${f}%`}).join(',')
+ const donut=`<div class="donuts"><div class="donut" style="background:conic-gradient(${stops})"><div class="hole"><b>${pg.length}</b><small>活跃项目</small></div></div><div class="legend">${pg.map(g=>btn('project:'+g.i,`<span class="row">${dot(col[g.i%col.length])}${g.n}</span><b>${pct(g.v/Math.max(1,total))}</b>`)).join('')}</div></div>`
+ return kpis(a,true)+trend(a)+`<div class="pair">${card('模型分布',ranks,link('page:1'))}${card('项目占比',donut,link('page:2'))}</div>`
+}
+function distribution(a,k){
+const total=sum(a,s.key)
+return card(k==='m'?'本机模型用量':'按项目汇总',group(a,k,s.key).map(g=>btn((k==='m'?'model:':'project:')+g.i,`<div class="grow"><div class="row">${dot(col[g.i%col.length])}<b>${g.n}</b></div>${k==='m'?'<small>'+describe(g.list)+'</small>':''}${bar(g.v/Math.max(1,total),col[g.i%col.length])}</div>${k==='m'&&s.key!=='r'?field('请求',num(sum(g.list,'r'))):''}${field('占比',g.v>0&&g.v/total<.001?'&lt; 0.1%':pct(g.v/Math.max(1,total)))}${field('缓存命中',pct(rate(g.list)))}${field(s.key==='r'?'请求':'Token',s.key==='r'?num(g.v):fmt(g.v))}<span class="chev">${icon('right')}</span>`,'tr')).join(''),tabs('key',['总量','缓存','输出','请求'],['t','c','o','r'].indexOf(s.key)))
+}
+function conversations(rows){const a=aggregate(rows)
+return card('对话与后台用量',a.slice(0,s.limit).map(x=>btn('detail:'+x.id,`<div class="grow"><b>${x.n}</b><small>${stamp(x.at)} · ${x.source} · ${projects[x.p]} · ${[...x.modelList].join(" / ")}</small><small class="prompt" data-tooltip="${latest(x)?.q||""}">${latest(x)?.q||""}</small></div>${field('请求',x.r+' 次')}${field('缓存命中',(x.t===x.o?'—':pct(x.c/(x.t-x.o))))}${field('筛选内 Token',fmt(x.t))}<span class="chev">${icon('right')}</span>`,'tr')).join('')+(a.length>s.limit?btn('more','再显示 8 条'+icon('down'),'link'):'')+(a.length?'':'<div class="sub">这个时段没有符合条件的对话</div>'),`<small>共 ${a.length} 条</small>`)}
+
+function turnInfo(x,v,now=false){
+ const input=v.t-v.o,uncached=input-v.c
+ const part=(l,n,c)=>line(`<span class="row">${dot(c)}${l}</span>`,num(n))
+ return `<div class="turnbox"><div class="msg" ${now?'':'hidden'}>${v.q}</div>${now?`<div class="spread" style="margin-top:12px"><strong class="tally">${num(v.t)} <small>Tokens</small></strong><small>${state(x)}</small></div>`:''}<div class="scale">${[v.c,uncached,v.o].map((n,i)=>`<i style="flex:${n} 0 0;background:${col[i]}"></i>`).join('')}</div>
+ ${part('缓存输入',v.c,col[0])}${part('非缓存输入',uncached,col[1])}${part('输出',v.o,col[2])}
+ <div class="measure rule">${[['模型请求',v.r+' 次'],['工具调用',v.tools+' 次'],['执行用时',dur(v)]].map(([k,n])=>`<div><small>${k}</small><b>${n}</b></div>`).join('')}</div>
+ ${line('缓存命中率',input?pct(v.c/input):'—')}${line('其中推理输出',num(v.reason))}${line('上下文净增长'+(v.comp?' · 发生压缩':''),(v.growth>0?'+':'')+num(v.growth))}
+ </div>`
+}
+function conversation(x){
+ if(!x)return empty("会话不可用"); const list=turns(x)
+ if(x.aux){
+  const list=x.samples.slice().sort((a,b)=>b.at-a.at)
+  return card(x.source+' · '+models[x.m],line('记录日期',day(x.d))+line('已记录 Token',num(x.t))+line('模型请求',num(x.r))+line('缓存输入',num(x.c))+line('输出',num(x.o))+'<small>后台记录按天分组，不归入正在查看的对话。</small>')+
+   card('请求明细',list.slice(0,s.limit).map(v=>line(stamp(v.at),num(v.t)+' Tokens')).join('')+(list.length>s.limit?btn('more','查看更多','link'):''))
+ }
+ const head=`<div class="spread"><span class="sub">${day(x.d)} · ${projects[x.p]} · ${models[x.m]}</span>${btn('monitor:'+x.id,'查看上下文'+icon('right'),'link')}</div><div class="measure rule">${[['完整会话 Token',x.t],['请求次数',x.r],['输出 Token',x.o]].map(([k,n])=>`<div><small>${k}</small><b>${num(n)}</b></div>`).join('')}</div>`
+ return `<section class="box">${head}</section>`+card('逐轮消耗',list.map((v,i)=>btn('turn:'+i,`<div class="grow"><b data-tooltip="${v.q}" class="${s.turn===i?'':'prompt'}">${v.q}</b><small>${stamp(v.at)} · ${v.model}　·　${v.r} 次请求　·　${dur(v)} ${v.comp?'　·　发生压缩':''}</small>${bar(v.t/Math.max(1,...list.map(t=>t.t)))}</div><b>${fmt(v.t)}</b>${icon(i===s.turn?'up':'down',15)}`,'tr',`aria-expanded="${i===s.turn}"`)+(s.turn===i?`<div class="inline-detail">${turnInfo(x,v)}</div>`:'')).reverse().join(''),`<small>最近在前 · 共 ${list.length} 轮</small>`)
+}
+
+const calendarFields=['Token 总量','非缓存输入','缓存输入','输出 Token','请求次数']
+const measured=x=>[x.t,x.t-x.o-x.c,x.c,x.o,x.r][s.metric]
+const measure=rows=>rows.reduce((a,b)=>a+measured(b),0)
+const pretty=n=>s.metric===4?num(n)+' 次':fmt(n)
+const perDay=d=>data.filter(v=>v.d===d)
+const shownYear=()=>date(s.day).getFullYear()
+const dayIndex=(m,d)=>serial(today)-serial(new Date(shownYear(),m,d))
+const dayTitle=d=>`${date(d).getMonth()+1} 月 ${date(d).getDate()} 日 · 周${'日一二三四五六'[date(d).getDay()]}`
+const heatFill=(v,max)=>`color-mix(in srgb,var(--ac) ${8+Math.round(87*v/max)}%,var(--paper))`
+const scale=()=>`<span class="grad">少 ${[0,.2,.4,.6,.8,1].map(x=>`<i style="background:${heatFill(x,1)}"></i>`).join('')} 多</span>`
+function monthDays(m){
+ const first=dayIndex(m,1),last=Math.max(dayIndex(m+1,0),0)
+ return Array.from({length:first-last+1},(_,i)=>first-i)
+}
+const monLabel=m=>shownYear()+' 年 '+(m+1)+' 月'
+function monthHeader(m){
+ return `<div class="row wrap">${btn('month:-1',icon('left'),'ico','aria-label="上个月" '+(m===0&&shownYear()<=firstYear?'disabled':''))}<h2>${monLabel(m)}</h2>${btn('month:1',icon('right'),'ico','aria-label="下个月" '+(m===today.getMonth()&&shownYear()===year?'disabled':''))}${btn('today','今天','link')}</div>`
+}
+function calendar(){
+ const m=date(s.day).getMonth(),ds=monthDays(m),max=Math.max(...ds.map(d=>measure(perDay(d))),1)
+ const cells=Array.from({length:(new Date(shownYear(),m,1).getDay()+6)%7},()=>'<div></div>')
+ for(let j=1;j<=new Date(shownYear(),m+1,0).getDate();j++){
+  const d=dayIndex(m,j),v=measure(perDay(d)),val=pretty(v),label=dayTitle(d)+' · '+val
+  if(d<0){cells.push(`<div class="daycell future"><span class="dnum">${j}</span></div>`);continue}
+  const small=root.clientWidth<485
+  const text=s.metric===4?num(v):small?(v>=1e6?fixed(v/1e6,1)+'M':Math.round(v/1000)+'K'):fmt(v,s.unit===0?0:1)
+  cells.push(btn('pickDay:'+d,`<span class="dnum">${j}${d===0?'<span class="today">今天</span>':v===max?'<i></i>':''}</span><b>${text}</b>`,'daycell',`aria-label="${label}" data-tooltip="${label}" aria-pressed="${s.day===d}" style="--level:${Math.round(4+v/max*34)}%"`))
+ }
+ return `<div class="calgrid">${[...'一二三四五六日'].map(x=>`<span class="weekday">周${x}</span>`).join('')}${cells.join('')}</div><div class="spread calbottom"><span>本月合计　<b>${pretty(measure(ds.flatMap(perDay)))}</b></span><span>日峰值　${ds.some(d=>measure(perDay(d))===max)?day(ds.find(d=>measure(perDay(d))===max))+' · '+pretty(max):'—'}</span></div>`
+}
+function yearGrid(){
+ const ys=data.filter(r=>date(r.d).getFullYear()===shownYear()); const max=Math.max(1,...Array.from({length:366},(_,i)=>measure(perDay(dayIndex(0,i+1)))))
+ return [0,6].map(m=>{
+ const first=dayIndex(m,1),begin=first+(new Date(shownYear(),m,1).getDay()+6)%7,end=dayIndex(m+6,1)
+ let cells=['<span></span>']
+ for(let c=0;c<27;c++){
+  const mo=Array.from({length:6},(_,i)=>i+m).find(i=>floor((begin-dayIndex(i,1))/7)===c)
+  cells.push(`<span>${mo===undefined?'':(mo+1)+(root.clientWidth<920?'':'月')}</span>`)
+ }
+ for(let r=0;r<7;r++){
+  cells.push(`<span>${'一二三四五六日'[r]}</span>`)
+  for(let c=0;c<27;c++){
+   const d=begin-c*7-r
+   if(d>first||d<=end||d<0){cells.push('<span></span>');continue}
+   const v=measure(perDay(d)),label=dayTitle(d)+' · '+pretty(v)
+   cells.push(btn('pickDay:'+d,'','tile',`data-tooltip="${label}" aria-label="${label}" aria-pressed="${s.day===d}" style="background:${heatFill(v,max)}"`))
+  }
+ }
+ return `<div class="half">${cells.join('')}</div>`
+ }).join('')+`<div class="calbottom spread"><span>全年累计　${pretty(measure(ys))}</span>${scale()}</div>`
+}
+function hours(){
+ const rows=monthDays(date(s.day).getMonth()).flatMap(perDay)
+ const buckets=Array.from({length:24},(_,h)=>rows.filter(r=>r.hour===h)),max=Math.max(1,...buckets.map(measure))
+ return `<div class="spread sub">按请求时间归组<span>高峰 ${pad(Math.max(0,buckets.findIndex(g=>measure(g)===max)))}:00</span></div><div class="hrs">${buckets.map((g,i)=>{
+ const v=measure(g),label=pad(i)+':00 · '+pretty(v)
+ return btn('hour:'+i,`<i style="height:${v/max*98}%"></i>${i%3===0?`<span>${pad(i)}${root.clientWidth<650?'':':00'}</span>`:''}`,'',`aria-pressed="${i===s.hour}" data-tooltip="${label}" aria-label="${label}"`)
+ }).join('')}</div>`
+}
+function timePage(){
+ const m=date(s.day).getMonth(),byHour=s.view===2,rows=byHour?monthDays(m).flatMap(perDay).filter(r=>r.hour===s.hour):perDay(s.day)
+ const total=measure(rows),convs=aggregate(rows)
+ const label=byHour?`${m+1} 月 · ${pad(s.hour)}:00 – ${pad(s.hour)}:59`:dayTitle(s.day)
+ const groups=s.cut?group(rows,s.cut===1?'m':'p').map(g=>({...g,v:measure(g.list)})).sort((a,b)=>b.v-a.v):[]
+ const list=s.cut?groups.map(g=>btn('calGroup:'+g.i,`<div class="grow"><b>${g.n}</b>${bar(g.v/Math.max(total,1),col[g.i%col.length])}</div>${field('占比',pct(g.v/Math.max(total,1)))}${field(calendarFields[s.metric],pretty(g.v))}${icon('right',14)}`,'tr')).join(''):convs.slice(0,s.limit).map(x=>btn('detail:'+x.id,`<div class="grow"><b>${x.n}</b><small>${byHour?day(x.d)+' · ':''}${clock(x.at)} · ${[...x.modelList].join(" / ")}</small></div><b>${pretty(measured(x))}</b>${icon('right',14)}`,'tr')).join('')+(convs.length>s.limit?btn('more','更多对话','link'):'')
+ return `<section class="box calbox">${header(s.view===1?btn('year:-1',icon('left'),'ico',shownYear()<=firstYear?'disabled':'')+shownYear()+' 年'+btn('year:1',icon('right'),'ico',shownYear()>=year?'disabled':''):monthHeader(m),`<select aria-label="日历指标" data-change="metricCal">${options(calendarFields,s.metric)}</select>`)}${[calendar,yearGrid,hours][s.view]()}</section><section class="box daystats">${header(`<span class="row wrap">${label}<small>${pretty(total)}</small></span>`,tabs('cut',['对话','模型','项目'],s.cut))}${list||'<small>这个时段没有对话</small>'}</section>`
+}
+
+const threshold=x=>liveData.threshold&&x?.win&&liveData.threshold<=x.win?liveData.threshold:null
+function stats(x){
+ if(!x)return empty(note())+pick()
+ const v=ratio(x),t=latest(x),cap=threshold(x)
+ return `<div class="spread"><span class="mut">上下文占用</span><b style="font-size:21px">${pct(v)}</b></div>${Number.isFinite(v)?bar(v,v>.85?'var(--orange)':'var(--ac)','meter'):''}<div class="spread sub"><span>${num(x.ctx)} / ${num(x.win)}</span><span>剩余 ${Number.isFinite(v)?fmt(Math.max(0,x.win-x.ctx),1):'—'}</span></div>`+(cap&&x.ctx!=null?line('距压缩阈值约',fmt(Math.max(0,cap-x.ctx),1)):'')+btn('roundInfo',`${running(x)?'本轮':'最近一轮'}消耗<b>${t?fmt(t.t):'—'}${icon('right',14)}</b>`,'rowstat')+line('会话累计',fmt(x.t))+line('缓存命中率',x.t>x.o?pct(rate([x])):'—')+`<small>最近快照　${stamp(x.ctxAt)}</small>`
+}
+function tasklist(compact=false){
+ const list=sessions.slice().sort((a,b)=>Number(running(b))-Number(running(a)))
+ return list.slice(0,compact?6:s.limit).map(x=>btn('task:'+x.id,`<div class="grow"><b class="prompt">${x.n}</b><small>${models[x.m]} · ${state(x)} · ${day(x.d)}</small></div>${compact?'':field('Token',fmt(x.t))}<div style="text-align:right"><b>${pct(ratio(x))}</b>${x.win&&x.ctx!=null?bar(ratio(x)):''}</div>`,'tr')).join('')+(!compact&&list.length>s.limit?btn('more','更多任务','link'):'')
+}
+const windowName=w=>w.mins===10080?'周额度':w.mins%1440===0&&w.mins?w.mins/1440+' 天额度':w.mins%60===0&&w.mins?w.mins/60+' 小时额度':w.mins?w.mins+' 分钟额度':'额度'
+const left=w=>w&&(!w.reset||w.reset>Date.now())?Math.max(0,1-w.used/100):NaN
+function quota(){
+ const q=liveData.quota,now=Date.now(),stale=now-(q?.at||0)>300000
+ let body=q?q.windows.map(w=>`<div style="padding-bottom:18px"><div class="spread"><b>${windowName(w)}剩余</b><strong style="font-size:21px">${pct(left(w))}</strong></div>${Number.isFinite(left(w))?bar(left(w),left(w)<.2?'var(--orange)':'var(--ac)','meter'):''}<small>${w.reset?(w.reset<=now?'已过重置时间，等待更新':stamp(w.reset)+' 重置'):'未提供重置时间'}</small></div>`).join(''):empty('暂无可用额度快照')
+ body+=`<div class="sub">${q?q.source+' · '+stamp(q.at)+(stale?' · 可能过期':''):''}</div>`
+ const pending=liveData.busy||liveData.retry>now
+ return body+`<div class="rule spread">${btn('settings',icon('gear',14)+(liveData.smart?'智能刷新':'纯本地'),'link')}${liveData.smart?btn('refresh',pending?'稍后重试':now<liveData.next.quota?'冷却中':'刷新额度','link',pending||now<liveData.next.quota?'disabled':''):''}</div><div class="sub">${esc(liveData.busy?'正在查询…':liveData.error||'')}${liveData.retry>now?' · '+clock(liveData.retry)+' 后重试':''}${liveData.smart&&!liveData.cli?' 未找到已安装的 Codex CLI':''}</div>`
+}
+function historyPage(){
+ if(!liveData.smart)return empty('纯本地模式只显示日志中的额度快照。账号历史查询已关闭。')+btn('settings','刷新设置','link')
+ const h=liveData.history,now=Date.now()
+ return (h?line('账号累计 Token',num(h.total))+`<small>${stamp(h.at)} 查询 · 官方日期</small>`+h.buckets.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,s.limit).map(v=>line(v.date,num(v.t))).join('')+(h.buckets.length>s.limit?btn('more','查看更多','link'):''):empty('仅在点击下方按钮时查询账号历史，结果缓存 30 分钟。'))+btn('history',h&&liveData.next.history>now?'已缓存至 '+clock(liveData.next.history):'查询官方用量','link',(liveData.busy||liveData.next.history>now||liveData.retry>now)?'disabled':'')
+}
+function live(){
+ const x=current()
+ if(!x)return empty(note())
+ const cap=threshold(x)
+ return `<div class="spread"><b>${x.n}</b>${btn('lock',icon(s.pin?'check':'pin')+(s.pin?'取消锁定':'锁定会话'),s.pin?'primary':'link')}</div><div class="pair">${card('会话概况',stats(x),`<small>${models[x.m]}</small>`)}${card('Token 构成',line('非缓存输入',num(x.t-x.o-x.c))+line('缓存输入',num(x.c))+line('输出',num(x.o))+line('请求次数',x.r+' 次')+line('压缩记录',x.compact+' 次')+link('direct:'+x.id,'逐轮查看'))}</div>`+(x.trace.length?card('上下文变化',plot(x.trace.map(v=>({l:clock(v.at),v:v.v})),{max:x.win||undefined,cap}),cap?`<small>虚线 · 配置阈值 ${fmt(cap,1)}</small>`:''):'')
+}
+function dateRange(){
+ return tabs('range',['今天','近 7 天','近 30 天','全部','自定义'],[1,7,30,-2,-1].indexOf(s.range))
+}
+function center(){
+const x=current(),a=scopeFilter(aDay()),rows=by(a),p=s.page
+const count=sessions.filter(running).length
+const side=nav.map((l,i)=>(i===0||i===5?`<div class="group">${i?'实时监控':'用量分析'}</div>`:'')+btn('page:'+i,icon(ni[i],17)+l+(i===6&&count?' <span class="badge">'+count+'</span>':''),'',`aria-pressed="${p===i}"`)).join('')
+const breadcrumb=s.model>=0||s.project>=0||s.detail?`<div class="crumb">${btn('back',icon('left')+'返回')+btn('page:0','总览')+(s.model>=0?icon('right',12)+btn('model:'+s.model,models[s.model]):'')+(s.project>=0?icon('right',12)+btn('project:'+s.project,projects[s.project]):'')+(s.detail?icon('right',12)+btn('list','对话记录'):'')}</div>`:''
+const title=s.detail?lookup.get(s.detail)?.n||'会话明细':p===2&&s.model>=0?models[s.model]:p===3&&s.project>=0?projects[s.project]:nav[p]
+let extra=s.detail?'':p<=3?dateRange():p===4?tabs('view',['月历','全年','时段'],s.view):p===5?pick():p===6?`<small>${count} 个执行中 · ${sessions.length} 个会话</small>`:''
+if(s.range===-1&&p<=3&&!s.detail)extra+=`<div class="row wrap small"><input type="date" aria-label="起始日期" data-change="start" value="${iso(s.start)}" min="${iso(Math.max(maxDay,s.start))}" max="${iso(s.end)}">至<input type="date" aria-label="结束日期" data-change="end" value="${iso(s.end)}" min="${iso(s.start)}" max="${iso(0)}"></div>`
+let main=s.detail?conversation(lookup.get(s.detail)):p===1?sourceBar()+(a.length?distribution(a,'m'):empty('所选范围内没有可确认的请求用量'))+missingModels(a)+(a.length?trend(a):''):p<=2&&!rows.length?empty('所选范围内没有请求记录'):p===0?overview(a):p===2?distribution(rows,'p')+trend(rows):p===3?(s.hourFilter<0?'':btn('clearHour',pad(s.hourFilter)+':00 至 '+pad(s.hourFilter)+':59 '+icon('x'),'link'))+conversations(rows):p===4?timePage():p===5?live():p===6?card('最近任务',tasklist()):card('账号额度',quota())+card('官方账号用量',historyPage())
+if(!s.detail&&(p===2||p===3)&&s.origin)main=sourceBar()+main
+if(p===0&&(!liveData.hasHome||!sessions.length)){
+ const help=liveData.hasHome?'还没有发现本地会话。请在 Codex 中发起一次本地任务，然后重新检查。':'还没有找到 Codex 数据目录。请用自己的账号打开 Codex，创建本地对话后重新检查。'
+ main=card('开始使用',empty(help)+btn('rescan','重新检查','primary'))+(a.length?main:'')
+}
+return `<div class="shell"><aside>${side}<div class="watch">${btn('page:5',ring(ratio(x)||0)+`<span><small>${s.pin?'锁定':'当前'}上下文</small><b>${pct(ratio(x))}</b></span>`)}</div></aside><article>${liveData.fail?'<small>存在未读完或无法解析的日志，统计可能不完整</small>':''}${breadcrumb}<div class="spread"><h1>${title}</h1>${extra}</div>${main}</article></div>`}
+const themes=[
+ ['雾紫','#141419','#1e1e26','#292934','#b4a3fe','#664bba'],
+ ['石墨灰','#171717','#222222','#2b2b2b','#b6c2d0','#4c5d71'],
+ ['深空蓝','#0d131d','#161f2c','#212e3f','#83b7fe','#2567ae'],
+ ['纯黑','#080808','#151515','#222222','#e1e1e1','#303030'],
+ ['薄荷绿','#111618','#1b2124','#262f34','#4ad5b7','#008571']]
+function tokens(i){
+ const [label,bg,paper,lite,ac,ink]=themes[i]
+ return `--surface:${bg};--surface2:${paper};--surface3:${lite};--glow:${ac};--ink:${ink};`
+}
+function palette(n){
+return `<div class="palettes">${themes.map(([name,b,p,l,ac,ink],i)=>btn('tint:'+i,dot(`light-dark(${ink},${ac})`)+name+(s.tones[n]===i?icon('check',14):''),'',`aria-pressed="${s.tones[n]===i}"`)).join('')}</div>`
+}
+const metricNames=['上下文占用','会话累计','缓存命中率','周额度剩余','当前模型','本轮消耗','今日累计','压缩前余量']
+function options(values,i){return values.map((name,j)=>`<option value="${j}" ${j===i?'selected':''}>${name}</option>`).join('')}
+
+const grab=()=>`<span class="grip" aria-label="拖动位置">⠿</span>`
+function strip(preview=false){
+ const x=current(),v=ratio(x),t=latest(x),w=liveData.quota?.windows.find(w=>w.mins===10080),cap=threshold(x)
+ const values=[pct(v),x?fmt(x.t,1):'—',x&&x.t>x.o?pct(rate([x])):'—',pct(left(w)),x?models[x.m]:'—',t?fmt(t.t,1):'—',fmt(sum(perDay(0),'t'),1),cap&&x.ctx!=null?fmt(Math.max(0,cap-x.ctx),1):'—']
+ const html=s.metrics.map(i=>{
+ const body=(i===0?ring(v||0,18):[5,1,6,7].includes(i)?`<small>${['','累计','','','','本轮','今日','压缩前'][i]}</small>`:icon(['dot','model','db','quota','live','out','cal','clock'][i],15))+values[i]
+ return preview?`<span>${body}</span>`:btn('stat:'+i,body,'',`data-tooltip="${metricNames[i]} · ${x?.n||note()}" aria-pressed="${s.focus===i&&s.open}"`)
+ }).join('')
+ return `<div class="status floating">${preview?'':grab()}${s.pin&&!preview?ib('lock','pin','解锁，恢复自动跟随'):''}<div class="strip">${html}</div>${preview?'':ib('expand',s.open?'up':'down','会话详情')+ib('mode:0','chart','统计中心')+ib('mode:2','panel','监控面板')+ib('mode:3','tray','仅托盘')}</div>`
+}
+function panel(short=false){
+ const x=current(),v=latest(x)
+ const tab=short?s.focus===5?3:s.focus===3?2:s.focus===6?4:0:s.tab
+ const content=tab===0?stats(x):tab===1?tasklist(true):tab===2?quota():tab===3?v?turnInfo(x,v,true):empty('暂无本轮用量'):line('今日 Token',num(sum(perDay(0),'t')))+group(perDay(0),'m').map(o=>line(o.n,fmt(o.v))).join('')
+ return `<div class="floating panel"><div class="row">${short?'':grab()}<h2 class="grow prompt" data-tooltip="${x?.n||note()}">${tab===4?'今日用量':x?.n||'未识别会话'}</h2>${x||s.pin?btn('lock',icon(s.pin?'check':'pin',14)+(s.pin?'已锁定':'锁定'),'link'):''}${short?ib('expand','x','收起'):ib('mode:1','strip','状态条')+ib('mode:3','tray','仅托盘')}</div>
+ <div class="row sub">${x?models[x.m]+' · '+state(x):note()}</div>
+ ${short?'':tabs('tab',['会话','任务','额度','本轮'],s.tab)}
+ <div class="body" style="margin-top:12px">${content}</div>
+ <div class="rule spread">${tab===3&&x?btn('latest:'+x.id,'逐轮记录'+icon('right',14),'link'):short?btn('anchor','恢复跟随','link'):`<small>今日 ${fmt(sum(perDay(0),'t'),1)}</small>`}${ib('settings','gear','显示设置')}${btn('mode:0','统计中心 '+icon('out',14),'link active')}</div></div>`
+}
+function refreshSettings(){
+ return card('数据刷新',line('账号查询',tabs('policy',['纯本地','智能刷新'],liveData.smart?1:0))+`<p class="sub">${liveData.smart?'查看额度时，如果本地快照超过 5 分钟未更新，将通过已登录的官方 Codex CLI 查询。手动刷新至少间隔 1 分钟，账号历史按需查询并缓存 30 分钟。':'仅使用本机 Codex 数据，不启动账号查询。切换到智能刷新后，查看额度时才会按需通过官方 Codex CLI 联网。'}</p>`+line('已索引会话',num(sessions.length))+line('日志读取异常',num(liveData.fail))+btn('rescan','重新检查日志','link'))
+}
+function settings(){
+return `<div class="config"><div class="spread"><h1>显示与刷新</h1>${btn('settings','完成'+icon('check',15),'primary')}</div>${refreshSettings()}${card('外观',line('主题',tabs('theme',['跟随系统','浅色','深色'],['auto','light','dark'].indexOf(s.theme)))+line('统计数字单位',tabs('unit',['万 / 亿','K / M','完整数字'],s.unit)))}${card('独立配色',tabs('scope',modes,s.scope)+palette(s.scope))}${card('状态条指标',`<div style="display:flex;justify-content:center;padding:15px 0 24px">${strip(true)}</div>${[...s.metrics,...metricNames.map((n,i)=>i).filter(i=>!s.metrics.includes(i))].map(i=>{const j=s.metrics.indexOf(i);return `<div class="tr"><label class="grow"><input type="checkbox" data-change="metric" value="${i}" ${j>=0?'checked':''} ${(j<0&&s.metrics.length>=5)||(j>=0&&s.metrics.length===1)?'disabled':''}>${metricNames[i]}</label>${j>0?ib('up:'+i,'up','上移 '+metricNames[i]):''}${j>=0&&j<s.metrics.length-1?ib('down:'+i,'down','下移 '+metricNames[i]):''}</div>`}).join('')}`,`<small>已选 ${s.metrics.length} / 5</small>`)}<div class="spread">${btn('reset','恢复默认显示','link')}${btn('mode:1','预览状态条'+icon('right'),'link')}${btn('quit','退出 Codex Lens','link')}</div></div>`}
+
+let prevSize='',pending=false
+function resize(){
+ if(!s.mode||s.mode===3)return
+ let w=s.mode===1?Math.ceil(root.querySelector('.status').getBoundingClientRect().width):388
+ w=Math.min(Math.max(w,s.open?395:230),Math.max(270,screen.availWidth-14))
+ const h=Math.min(Math.ceil(root.firstElementChild.getBoundingClientRect().height)+2,screen.availHeight-24)
+ const size='resize:'+w+':'+h
+ if(size!==prevSize){prevSize=size;post(size)}
+}
+function render(){
+ if(!ready)return
+ if(s.mode===3){oldPanel='other';post('other');return}
+ const quotaVisible=(!s.setting&&((s.mode===0&&s.page===7)||(s.mode===1&&s.open&&s.focus===3)||(s.mode===2&&s.tab===2)))
+ const target=quotaVisible?'quota':'other'
+ if(target!==oldPanel){oldPanel=target;post(target)}
+ const dark=s.theme==='dark'||(s.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)
+ const tone=s.tones[s.setting?s.scope:s.mode]
+ const header=`<div class="top"><div class="brand">${logo}Codex Lens</div><div class="modes">${modes.map((m,i)=>btn('mode:'+i,icon(mi[i])+m,'',`aria-pressed="${s.mode===i&&!s.setting}"`)).join('')}</div><div class="tools">${btn('settings',dot('var(--green)')+(liveData.smart?'智能刷新':'纯本地'),'link')}${btn('palette',dot()+'<em style="font-style:normal">'+themes[tone][0]+'</em>','swatch')}${ib('appearance',dark?'sun':'moon','切换深浅色')}${ib('settings','gear','设置')}</div></div>`
+ const body=s.mode===0?header+(s.appearance&&!s.setting?palette(0):'')+(s.setting?settings():center()):s.mode===1?strip()+(s.open?panel(true):''):panel()
+ root.innerHTML=`<div class="cl view${s.mode}" style="${tokens(tone)}color-scheme:${s.theme==='auto'?'light dark':s.theme}">${body}</div>`
+ document.body.style.background=getComputedStyle(root.firstElementChild).getPropertyValue('background-color')
+ root.querySelectorAll('[data-tooltip]').forEach(el=>el.title=el.dataset.tooltip)
+ if(s.mode)resize()
+}
+function go(page){Object.assign(s,{origin:0,mode:0,page,hourFilter:-1,model:-1,project:-1,limit:10,detail:null,turn:-1,setting:false,open:false})}
+function mode(i){s.mode=i;s.open=false;s.setting=false;s.appearance=false}
+function route(a,v){
+ const i=Number(v),old={...s}
+ if(!['tint','palette','appearance'].includes(a))s.appearance=false
+ if(['page','model','project','detail','date','monitor','list','direct','latest','calGroup','roundInfo','settings'].includes(a)){trail.push(old);if(trail.length>50)trail.shift();future=[]}
+ switch(a){
+ case 'preferences':s.scope=s.mode;mode(0);s.setting=true;break
+ case 'settings':if(!s.setting){s.scope=s.mode;mode(0);s.setting=true}else{s.setting=false;mode(s.scope)}break
+ case 'policy':post(i?'smart':'local');return
+ case 'refresh':case 'history':case 'rescan':case 'quit':case 'anchor':post(a);return
+ case 'reset':s.theme='dark';s.scope=s.mode;s.unit=1;s.metrics=[0,5,1,2];s.tones=[0,1,1,1];break
+ case 'theme':s.theme=['auto','light','dark'][i];break
+ case 'appearance':s.theme=(s.theme==='dark'||s.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';break
+ case 'unit':case 'chart':case 'tab':s[a]=i;break
+ case 'view':s.view=i;s.limit=10;s.cut=0;break
+ case 'month':{
+ const m=date(s.day).getMonth()+i
+ s.day=Math.max(0,dayIndex(m,Math.min(date(s.day).getDate(),new Date(shownYear(),m+1,0).getDate())))
+ s.limit=10;break}
+ case 'year':s.day=offset(new Date(shownYear()+i,0,1));break
+ case 'pickDay':s.day=i;s.limit=10;break
+ case 'today':s.day=0;s.limit=10;break
+ case 'hour':s.hour=i;s.limit=10;break
+ case 'metricCal':s.metric=i;break
+ case 'cut':s.cut=i;break
+ case 'calGroup':{
+  const days=monthDays(date(s.day).getMonth())
+  go(3);s.range=-1;s.start=old.view===2?days[0]:s.day;s.end=old.view===2?days.at(-1):s.day
+  if(old.cut===1)s.model=i;else s.project=i
+  if(old.view===2)s.hourFilter=s.hour
+  break}
+ case 'palette':if(s.setting){s.tones=[...s.tones];s.tones[s.scope]=(s.tones[s.scope]+1)%5}else s.appearance=!s.appearance;break
+ case 'scope':s.scope=i;break
+ case 'tint':s.tones=[...s.tones];s.tones[s.setting?s.scope:s.mode]=i;break
+ case 'roundInfo':if(!s.mode){const x=current();if(!x)return;go(3);s.detail=x.id;s.turn=x.turns.length-1}else if(s.mode===1){s.focus=5;s.open=true}else s.tab=3;break
+ case 'stat':s.open=!s.open||s.focus!==i;s.focus=i;break
+ case 'latest':case 'direct':go(3);s.detail=v;if(a==='latest')s.turn=lookup.get(v).turns.length-1;break
+ case 'metric':s.metrics=s.metrics.includes(i)?s.metrics.filter(k=>k!==i):[...s.metrics,i];break
+ case 'up':case 'down':{let m=[...s.metrics],j=m.indexOf(i),k=j+(a==='up'?-1:1);[m[j],m[k]]=[m[k],m[j]];s.metrics=m;break}
+ case 'mode':mode(i);break
+ case 'page':go(i);break
+ case 'origin':s.origin=i;s.limit=10;break
+ case 'model':go(2);s.origin=old.origin;s.model=i;break
+ case 'project':go(3);s.origin=old.origin;s.project=i;s.model=old.model;break
+ case 'detail':if(s.page===4){s.range=-1;s.start=lookup.get(v).d;s.end=s.start;s.page=3}s.detail=v;s.turn=-1;break
+ case 'list':s.detail=null;break
+ case 'turn':s.turn=s.turn===i?-1:i;break
+ case 'monitor':s.pin=v;go(5);break
+ case 'key':s.key=['t','c','o','r'][i];break
+ case 'date':go(3);s.origin=old.origin;s.model=old.model;s.project=old.project;s.range=-1;s.start=i;s.end=i;break
+ case 'range':s.hourFilter=-1;s.range=[1,7,30,-2,-1][i];if(s.range!==-1){s.start=s.range===-2?maxDay:s.range-1;s.end=0}s.limit=10;break
+ case 'start':case 'end':{const z=offset(Date.parse(v+'T12:00:00'));if(Number.isInteger(z)&&z>=0&&z<5000){s.hourFilter=-1;s[a]=z;if(s.start<s.end)s[a==='start'?'end':'start']=z;s.limit=10}break}
+ case 'back':if(trail.length){future.push(old);s={...trail.pop(),...prefs(),pin:s.pin}}else go(0);break
+ case 'forward':if(future.length){trail.push(old);s={...future.pop(),...prefs(),pin:s.pin}}break
+ case 'clearHour':s.hourFilter=-1;break
+ case 'more':s.limit+=10;break
+ case 'expand':s.open=!s.open;s.focus=0;break
+ case 'lock':s.pin=s.pin?'':liveData.active;break
+ case 'task':case 'thread':s.pin=v;s.tab=0;if(!s.mode)go(5);break
+ default:return
+ }
+ if(s.mode!==hostView||a==='mode'||a==='preferences'){hostView=s.mode;prevSize='';oldPanel='';post('other');post('mode:'+s.mode)}
+ if(['unit','theme','appearance','tint','tab','metric','up','down','reset'].includes(a))post('prefs:'+JSON.stringify(prefs()))
+ if(['page','model','project','detail','date','direct','monitor','latest','calGroup','mode','settings','roundInfo','back'].includes(a))window.scrollTo(0,0)
+ render()
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]')
+ if(!b)return
+ const [a,v]=b.dataset.a.split(':')
+ if(a==='inspect'){show(b);return}
+ route(a,v)
+ if(!e.detail)[...root.querySelectorAll('[data-a]')].find(t=>t.dataset.a===b.dataset.a)?.focus({preventScroll:true})
+})
+root.addEventListener('pointerdown',e=>{if(e.target.closest('.grip')&&e.button===0){e.preventDefault();post('drag')}})
+root.addEventListener('change',e=>{if(e.target.dataset.change)route(e.target.dataset.change,e.target.value)})
+root.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(s.setting)route('settings');else if(s.appearance)route('palette');else if(s.open)route('expand');else if(s.detail||s.model>=0||s.project>=0)route('back')}
+ if(e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();route(e.key==='ArrowLeft'?'back':'forward')}
+})
+window.addEventListener('mouseup',e=>{if(e.button===3||e.button===4){e.preventDefault();route(e.button===3?'back':'forward')}})
+function show(el){
+const g=el.closest('.graph'),tip=g.querySelector('.tip')
+tip.innerHTML=`<small>${el.dataset.label}</small><br><b>${el.dataset.value}</b>`
+tip.classList.add('on')
+tip.style.left=Math.max(-12,Math.min(g.clientWidth-tip.offsetWidth,+el.dataset.x*g.clientWidth/100-tip.offsetWidth/2))+'px'
+tip.style.top=(el.dataset.y>50?0:Math.max(0,g.clientHeight-tip.offsetHeight))+'px'
+}
+for(const event of ['pointerover','focusin'])root.addEventListener(event,e=>{if(e.target.classList.contains('pick'))show(e.target)})
+for(const event of ['pointerout','focusout'])root.addEventListener(event,e=>{if(e.target.classList.contains('pick'))e.target.closest('.graph').querySelector('.tip').classList.remove('on')})
+
+function reportError(msg){if(smoke)post('smoke:FAIL '+msg)}
+window.addEventListener('error',e=>reportError(e.message+' '+e.lineno))
+function check(){
+ let done=0
+ try{
+  const test=(a,v)=>{route(a,v);if(!root.innerText.trim()||root.innerText.includes('NaN%'))throw new Error(a);done++}
+  for(let i=0;i<8;i++)test('page',i)
+  test('page',1);test('range',1)
+  for(let i=0;i<sources.length;i++)test('origin',i)
+  test('origin',0)
+  const aux=Array.from(lookup.values()).find(x=>x.aux)
+  if(aux){test('detail',aux.id);test('back')}
+  test('range',2)
+  test('page',4);test('view',1);test('view',2);test('page',0)
+  if(sessions.length){test('detail',sessions[0].id);test('turn',0);test('back');test('task',sessions[0].id)}
+  test('settings');test('scope',2);test('settings')
+  test('mode',1);test('stat',5);test('mode',2);test('tab',3);test('mode',0)
+  post('smoke:OK pages='+done+' sessions='+sessions.length+' requests='+data.length+' active='+!!lookup.get(liveData.active))
+ }catch(e){reportError(e.message)}
+}
+let smokeStarted=false
+host.addEventListener('message',e=>{
+ const m=e.data
+ if(typeof m==='string'){
+  if(m.startsWith('prefs:')){applyPrefs(m.slice(6));return}
+  route(...m.split(':'));return
+ }
+ if(m.type!=='sync')return
+ if(m.rows)wire=m.rows
+ if(m.rows||offset(today)!==0)load(wire)
+ liveData={...liveData,...m};ready=true
+ if(document.activeElement?.matches('select,input[type=date]')&&!smoke)pending=true
+ else render()
+ if(smoke&&!smokeStarted){smokeStarted=true;setTimeout(check,250)}
+})
+root.addEventListener('focusout',()=>{if(pending){pending=false;setTimeout(render,100)}})
+window.addEventListener('resize',()=>{if(s.mode===1||s.mode===2)resize()})
+post('ready')
+})()
+</script>
+</body></html>
