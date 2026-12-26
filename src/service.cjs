@@ -4,7 +4,7 @@ const {createInterface}=require('node:readline')
 const ledger=require('./ledger.cjs')
 const auxiliary=require('./auxiliary.cjs')
 const home=path.resolve(process.env.CODEX_HOME||path.join(os.homedir(),'.codex'))
-const profile=process.env.LENS_SETTINGS_DIR||path.join(process.env.LOCALAPPDATA||os.homedir(),'CodexLensShare')
+const profile=process.env.LENS_SETTINGS_DIR||path.join(process.env.LOCALAPPDATA||os.homedir(),'CodexLensDesktop')
 const settings=path.join(profile,'refresh.json')
 const methods={quota:'account/rateLimits/read',history:'account/usage/read'}
 function rpc(type,signal,exe=process.env.LENS_CODEX){
@@ -97,6 +97,7 @@ function main(){
  let files=new Set(),map=new Map(),names=new Map(),key='',active,local=null,visible=true,ready=false,selectedView='',timer=null,fail=0,lastFull=0,seq=0,limit=null
  let rows=[],cacheChanged=true,dirty=true,other=[],observed=null,nextCheck=0,auxErrors=0,availability=false
  const desktopCache=new Map()
+ const readNames=ledger.titleReader(home)
  function emit(obj){process.stdout.write(JSON.stringify(obj)+'\n')}
  const refresh=new Refresh(rpc,()=>send())
  function send(full=false){
@@ -140,8 +141,6 @@ function main(){
    const found=ledger.discover(home)
    for(const f of map.keys())if(!found.has(f)){map.delete(f);modified=true}
    files=found;lastFull=Date.now()
-   const fresh=ledger.titles(home)
-   if(fresh.size&&[...fresh].some(([k,n])=>names.get(k)!==n)){names=fresh;modified=true}
    const th=ledger.threshold(home)
    if(th!==limit){limit=th;modified=true}
   }
@@ -160,28 +159,38 @@ function main(){
   }
   return modified
  }
- function tick(force=false){
+ function tick(force=false,syncAll=false){
   try{
    let change=force,seen=ledger.route(home)
    if(active!==seen){active=seen;change=true}
    const full=Date.now()-lastFull>15000||(change&&active&&!rows.some(t=>t.id===active))
+   // Renames do not append to the transcript. Refresh just the labels in
+   // published rows; leave the token ledger, order and session IDs alone.
+   const fresh=readNames(full||syncAll)
+   if(fresh!==names){
+    names=fresh
+    for(const row of rows){
+     if(row.aux)continue
+     const name=ledger.displayTitle(row,names.get(row.id))
+     if(row.name!==name){row.name=name;cacheChanged=true;change=true}
+    }
+   }
    if(dirty||full||force){
     dirty=false
     if(scan(full||force))change=true
    }
-   if(change){
-    refreshData()
-    send(force)
-   }
+   if(change)refreshData()
+   if(change||syncAll)send(force||syncAll)
    if(refresh.visible&&smart&&process.env.LENS_CODEX)void refresh.request('quota',local)
-  }catch{fail=1;if(ready)send()}
+  }catch{fail=1;if(ready)send(force||syncAll)}
  }
  function command(line){
   if(line==='quit'){refresh.clear();process.exit(0)}
-  if(line==='ready'){ready=true;visible=true;tick(true);return}
+  if(line==='ready'){const initial=!ready;ready=true;visible=true;setPanel();tick(initial,true);return}
   if(line==='hide'||line==='show'){
    visible=line==='show';setPanel()
-   if(visible){tick();send(true)}return
+   if(visible)tick(false,true)
+   return
   }
   if(line==='quota'||line==='other'){
    selectedView=line;setPanel()

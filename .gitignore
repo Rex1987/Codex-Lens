@@ -16,3 +16,5 @@ smoke.txt
 display.json
 refresh.json
 windows.txt
+private/
+*.bak

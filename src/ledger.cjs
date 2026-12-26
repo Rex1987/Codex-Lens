@@ -43,18 +43,65 @@ function route(home){
   return local(v[owner?'electron-owner-atoms:'+owner:'electron-persisted-atom-state']?.['desktop-last-route-v1'])
  }catch{return undefined}finally{db?.close()}
 }
-function titles(home){
- if(!fs.existsSync(home))return new Map()
+function cleanTitle(s){return typeof s==='string'?s.replace(/\s+/g,' ').trim():''}
+// In recent Codex versions "name" changes on rename while "title" may
+// still contain the opening prompt. Older state databases lack "name".
+function databaseTitles(home){
  const files=fs.readdirSync(home).filter(f=>/^state_\d+\.sqlite$/.test(f)).sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
  for(const f of files){
   let db
   try{
-   db=new DatabaseSync(path.join(home,f),{readOnly:true,timeout:120})
-   return new Map(db.prepare('SELECT id,substr(title,1,92) title FROM threads').all().map(r=>[r.id,r.title]))
-  }catch{}finally{db?.close()}
+   db=new DatabaseSync(path.join(home,f),{readOnly:true,timeout:60})
+   db.exec('PRAGMA query_only=ON')
+   const cols=new Set(db.prepare('PRAGMA table_info(threads)').all().map(r=>r.name))
+   if(!cols.has('id')||(!cols.has('name')&&!cols.has('title')))continue
+   const name=cols.has('name')?'name':'NULL',title=cols.has('title')?'substr(title,1,92)':'NULL'
+   return db.prepare('SELECT id,'+name+' AS label,'+title+' AS fallback FROM threads').all()
+  }catch(e){
+   // Never replace live names with an older database during a lock.
+   if([5,6,14].includes(e.errcode))return null
+  }finally{db?.close()}
  }
- return new Map()
+ return files.length?null:[]
 }
+function indexTitles(file){
+ const ids=new Map()
+ for(const line of fs.readFileSync(file,'utf8').split(/\r?\n/)){
+  const item=decode(line.trim())
+  if(!UUID.test(item?.id)||typeof item.thread_name!=='string')continue
+  const name=cleanTitle(item.thread_name),id=item.id.toLowerCase()
+  if(name)ids.set(id,name)
+  else ids.delete(id)
+ }
+ return ids
+}
+function titleReader(home){
+ const file=path.join(home,'session_index.jsonl')
+ let stamp='',index=new Map(),last=new Map(),next=0,previousRows=[]
+ return function read(force=false){
+  if(!fs.existsSync(home))return last
+  try{
+   const info=fs.statSync(file,{throwIfNoEntry:false})
+   const key=info?[info.ino,info.mtimeMs,info.size].join(':'):'missing'
+   if(!force&&key===stamp&&Date.now()<next)return last
+   if(force||key!==stamp){
+    index=info?indexTitles(file):new Map()
+    stamp=key
+   }
+   next=Date.now()+2000
+   previousRows=databaseTitles(home)??previousRows
+   const merged=new Map(index)
+   for(const row of previousRows){
+    if(!UUID.test(row.id))continue
+    const id=row.id.toLowerCase(),value=cleanTitle(row.label)||index.get(id)||cleanTitle(row.fallback)
+    if(value)merged.set(id,value)
+   }
+   if(last.size!==merged.size||[...merged].some(([id,name])=>name!==last.get(id)))last=merged
+  }catch{} // A file can be replaced while it is being read. Retry on the next poll.
+  return last
+ }
+}
+function titles(home){return titleReader(home)(true)}
 function threshold(home){
  try{
   const raw=fs.readFileSync(path.join(home,'config.toml'),'utf8').split(/^\s*\[/m)[0]
@@ -117,6 +164,7 @@ function parse(s,line){
   record(s,v,at);return
  }
  if(kind==='turn_context'){
+  s.effort=v.effort
   s.model=v.model||s.model
   if(v.turn_id)s.live=v.turn_id
   turn(s,s.live,at).model=s.model;return
@@ -182,15 +230,19 @@ function resolved(s){
 }
 function snapshot(s,title,raw=resolved(s)){
  const out={...blank(),id:s.id,source:s.source,project:s.project,at:s.at,ctx:s.ctx,ctxAt:s.ctxAt,win:s.win,trace:s.trace.slice(-240),compact:s.compact,model:s.model}
+ out.effort=s.effort
  const turns=new Map()
  for(const [k,v] of s.turns)turns.set(k,{...blank(),...v,growth:v.before==null||v.after==null?null:v.after-v.before})
  for(const v of raw){inc(out,v);inc(turns.get(v.turn),v)}
  const live=turns.get(s.live)
  out.turns=Array.from(turns.values()).filter(t=>t.r||t.q||t===live).sort((a,b)=>a.at-b.at)
- out.name=(title||out.turns.find(t=>t.q)?.q||'会话 '+s.id.slice(-6)).replace(/\s+/g,' ').slice(0,92)
+ out.name=displayTitle(out,title)
  out.state=live?.state||'历史';out.model=live?.model||raw.at(-1)?.model||s.model
  out.samples=raw.map(({at,t,c,o,r,model,source})=>({at,t,c,o,r,model,source}))
  return out
+}
+function displayTitle(row,title){
+ return cleanTitle(title)||(row.turns.find(t=>t.q)?.q||'会话 '+row.id.slice(-6)).replace(/\s+/g,' ').slice(0,92)
 }
 function reconcile(logs,names=new Map(),aux=[]){
  // Canonical child records always win, even if the parent was indexed earlier.
@@ -272,4 +324,4 @@ function discover(home){
  }
  return new Set(files.values())
 }
-module.exports={normalize,route,local,titles,threshold,readFile,discover,snapshot,parse,make,reconcile}
+module.exports={normalize,route,local,titles,titleReader,displayTitle,threshold,readFile,discover,snapshot,parse,make,reconcile}

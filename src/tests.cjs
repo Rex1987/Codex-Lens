@@ -8,6 +8,114 @@ const msg=(type,payload)=>event('event_msg',{type,...payload})
 const record=(id,t='A',n=100)=>event('token_usage_record',{thread_id:a,turn_id:t,response_id:id,model:'one',usage:{total_tokens:n,input_tokens:n-10,cached_input_tokens:20,output_tokens:10,reasoning_output_tokens:5}})
 function count(n){return msg('token_count',{info:{model_context_window:1000,last_token_usage:{total_tokens:n},total_token_usage:{total_tokens:n,input_tokens:n-10,output_tokens:10}}})}
 function temp(t){let d=fs.mkdtempSync(path.join(os.tmpdir(),'codex-lens-check-'));t.after(()=>fs.rmSync(d,{recursive:true}));return d}
+// Exercise the same stream as the two windows, using only the three runtime
+// modules in an empty installation. No settings or data from the real profile.
+async function withService(t,ids,check){
+ const dir=temp(t),home=path.join(dir,'home'),sessions=path.join(home,'sessions'),src=path.join(dir,'src')
+ fs.mkdirSync(sessions,{recursive:true});fs.mkdirSync(src)
+ for(const file of ['service.cjs','ledger.cjs','auxiliary.cjs'])fs.copyFileSync(path.join(__dirname,file),path.join(src,file))
+ for(const id of ids){
+  const transcript=event('session_meta',{id})+event('turn_context',{turn_id:'A',model:'fixture',effort:'persistent'})+
+   event('response_item',{role:'user',type:'message',content:[{type:'input_text',text:'测试首问'}]})+
+   record('r-'+id).replace(a,id)
+  fs.writeFileSync(path.join(sessions,'rollout-'+id+'.jsonl'),transcript)
+ }
+ const env={...process.env,CODEX_HOME:home,LOCALAPPDATA:dir,LENS_SETTINGS_DIR:'',LENS_CODEX:''}
+ const child=require('node:child_process').spawn(process.execPath,['--no-warnings',path.join(src,'service.cjs')],{cwd:dir,env,windowsHide:true,timeout:12000})
+ const closed=require('node:events').once(child,'close')
+ const feed=require('node:readline').createInterface({input:child.stdout})[Symbol.asyncIterator]()
+ const push=line=>child.stdin.write(line+'\n')
+ async function next(){
+  const packet=await feed.next()
+  assert.equal(packet.done,false,'未收到采集快照')
+  return JSON.parse(packet.value)
+ }
+ async function ask(line){push(line);return next()}
+ try{await check({ask,push,next,dir,home})}
+ finally{child.stdin.end();await closed}
+}
+test('独立运行只依赖采集模块和本地数据，默认配置目录隔离',async t=>{
+ await withService(t,[a],async({dir,home,ask})=>{
+  const packet=await ask('ready')
+  assert.equal(packet.type,'sync');assert.equal(packet.smart,false)
+  assert.deepEqual(Object.keys(packet).sort(),[
+   'type','revision','hasHome','active','unknown','threshold','smart','quota','history','error','busy','next','retry','cli','fail','rows','observed','desktop'
+  ].sort())
+  assert.equal(packet.rows[0].effort,'persistent')
+  assert.equal(packet.rows[0].t,100)
+  assert.deepEqual(fs.readdirSync(dir).sort(),['CodexLensDesktop','home','src'])
+  assert.deepEqual(fs.readdirSync(home),['sessions'])
+  assert.deepEqual(fs.readdirSync(path.join(dir,'CodexLensDesktop')),[])
+ })
+})
+test('双窗口每次 ready 和 show 均返回完整会话列表',async t=>{
+ await withService(t,[a,b],async({ask,push})=>{
+  const both=packet=>assert.deepEqual(packet.rows.map(x=>x.id).sort(),[a,b])
+  both(await ask('ready'));both(await ask('ready'))
+  push('hide');both(await ask('show'));both(await ask('show'))
+ })
+})
+test('不追加日志时，连续改名、清空和恢复显示保持相同 ID、排序与用量',async t=>{
+ await withService(t,[a,b],async({home,ask,push,next})=>{
+  const file=path.join(home,'session_index.jsonl')
+  const row=(id,thread_name)=>JSON.stringify({id,thread_name})+'\n'
+  const name=(m,id)=>m.rows.find(x=>x.id===id).name
+  fs.writeFileSync(file,row(a,'原名称')+row(b,'保留'))
+  const start=await ask('ready')
+  assert.equal(name(start,a),'原名称')
+  fs.appendFileSync(file,row(a,'过渡名')+row(a,'新名称'))
+  const changed=await next()
+  assert.deepEqual(changed.rows,start.rows.map(r=>r.id===a?{...r,name:'新名称'}:r))
+  fs.writeFileSync(file,row(b,'保留'))
+  const cleared=await next()
+  assert.equal(name(cleared,a),'测试首问');assert.equal(name(cleared,b),'保留')
+  push('hide');fs.writeFileSync(file,row(a,'重新显示'))
+  assert.equal(name(await ask('show'),a),'重新显示')
+ })
+})
+test('仅更新 SQLite 的 name 列也会推送新标题，不等待 15 秒全量扫描',async t=>{
+ await withService(t,[a],async({home,ask,next})=>{
+  const db=new DatabaseSync(path.join(home,'state_5.sqlite'))
+  try{
+   db.exec('PRAGMA journal_mode=WAL;CREATE TABLE threads(id TEXT,name TEXT,title TEXT)')
+   db.prepare('INSERT INTO threads VALUES(?,?,?)').run(a,'旧名','最初的提问')
+   const first=await ask('ready')
+   assert.equal(first.rows[0].name,'旧名')
+   db.prepare('UPDATE threads SET name=?').run('新名')
+   assert.deepEqual((await next()).rows,[{...first.rows[0],name:'新名'}])
+  }finally{db.close()}
+ })
+})
+test('会话名称优先顺序为数据库 name、索引最新记录、历史 title、首问',t=>{
+ const home=temp(t),db=new DatabaseSync(path.join(home,'state_5.sqlite'))
+ db.exec('CREATE TABLE threads(id TEXT,name TEXT,title TEXT)')
+ const put=db.prepare('INSERT INTO threads VALUES(?,?,?)')
+ put.run(a,'  Codex-Lens  ','原始提问')
+ put.run(b,'  ','未改名')
+ const line=(id,thread_name)=>JSON.stringify({id,thread_name})
+ const index=path.join(home,'session_index.jsonl')
+ fs.writeFileSync(index,[line(a,'旧索引'),line(b,'旧名称'),line(b.toUpperCase(),'新名称'),'{"id":'].join('\n'))
+ const read=L.titleReader(home),first=read()
+ assert.equal(first.get(a),'Codex-Lens')
+ assert.equal(first.get(b),'新名称')
+ assert.equal(read(true),first)
+ db.exec('BEGIN EXCLUSIVE')
+ try{assert.equal(read(true),first)}finally{db.exec('ROLLBACK')}
+ fs.writeFileSync(index,'')
+ assert.equal(read().get(b),'未改名')
+ db.exec('DELETE FROM threads');db.close()
+ assert.equal(read(true).size,0)
+ assert.equal(L.displayTitle({id:a,turns:[{q:'首问'}]}),'首问')
+})
+test('旧格式数据库缺少 name 列时保留索引名称，索引缺失时读 title',t=>{
+ const home=temp(t),db=new DatabaseSync(path.join(home,'state_4.sqlite'))
+ db.exec('CREATE TABLE threads(id TEXT,title TEXT)')
+ db.prepare('INSERT INTO threads VALUES(?,?)').run(a,'原标题')
+ db.close()
+ assert.equal(L.titles(home).get(a),'原标题')
+ fs.writeFileSync(path.join(home,'session_index.jsonl'),JSON.stringify({id:a,thread_name:'重命名后'}))
+ assert.equal(L.titles(home).get(a),'重命名后')
+})
 test('当前路由 A → B → 新页面，忽略同库其他账号',t=>{
  const home=temp(t),db=new DatabaseSync(path.join(home,'.codex-global-state.sqlite'))
  db.exec('create table settings(scope text,key text,value text)')

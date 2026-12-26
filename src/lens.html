@@ -358,11 +358,62 @@ html,body{margin:0;padding:0;background:#141419;scrollbar-width:thin;scrollbar-c
 #clens2 .cl .daycell b{overflow-wrap:anywhere}
 @container(max-width:900px){#clens2 .cl .tools em{display:none}}
 @container(max-width:780px){#clens2 .cl .shell aside{height:auto;position:relative}}
+/* The floating monitor has a fixed frame. Only its content scrolls. */
+#clens2 .cl .lens-monitor{display:flex;flex-direction:column;width:100%;max-width:none;border:none;border-radius:0;box-shadow:none;margin:0;padding:0;user-select:none}
+#clens2 .lens-monitor :is(button,small){white-space:nowrap}
+#clens2 .lens-monitor .lm-head,#clens2 .lm-foot{min-height:43px;flex:none;display:flex;gap:5px;align-items:center;padding:5px 12px;border-bottom:1px solid var(--br)}
+#clens2 .lm-head .grip{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--fg);padding:3px 0}
+#clens2 .lm-head .grip svg{width:19px;height:19px;pointer-events:none}
+#clens2 .lm-head .grip span{pointer-events:none}
+#clens2 .lm-head .link,#clens2 .lm-foot .link{gap:5px;padding:6px 5px}
+#clens2 .lm-head button[aria-pressed=true],#clens2 .lens-monitor .sel{background:var(--tint);color:var(--ac)}
+#clens2 .lm-intro{padding:9px 15px 0}
+#clens2 .lm-intro .row{gap:5px}
+#clens2 .lm-intro .lm-title{font-size:15px;font-weight:610;justify-content:flex-start;padding:4px 0;min-width:0;gap:4px}
+#clens2 .lm-title svg{flex-shrink:0}
+#clens2 .lm-intro .lm-flag{font-size:12px;gap:4px;padding:5px 6px}
+#clens2 .lm-intro .lm-detail{display:flex;align-items:center;color:var(--mut);font-size:12px;gap:5px;line-height:20px}
+#clens2 .lm-live{width:7px;height:7px;flex:none;background:var(--green);border-radius:50%}
+#clens2 .lm-nav{display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px;margin-top:5px;border-bottom:1px solid var(--br)}
+#clens2 .lm-nav button{padding:9px 4px 8px;border-radius:0;color:var(--mut);font-size:13px;border-bottom:2px solid transparent}
+#clens2 .lm-nav button[aria-pressed=true]{color:var(--ac);border-color:var(--ac);font-weight:650}
+#clens2 .lm-scroll{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;flex:1;min-height:0;padding:12px 15px 5px}
+#clens2 .panel .lm-scroll .line{padding:6px 0}
+#clens2 .lm-scroll .rowstat{padding:8px 0}
+#clens2 .lm-scroll .msg{user-select:text}
+#clens2 .lm-scroll .turnbox{padding:0;background:none;border:0}
+#clens2 .lm-scroll .msg{max-height:none;overflow:visible}
+#clens2 .lm-foot{border-top:1px solid var(--br);border-bottom:none;min-height:40px}
+#clens2 .lm-foot .lm-accent,#clens2 .lm-accent{color:var(--ac)}
+#clens2 .lm-search{display:flex;align-items:center;gap:7px;padding:7px 10px;margin:10px 12px 3px;background:var(--lite);border-radius:8px;color:var(--mut)}
+#clens2 .lm-search input{color:var(--fg);border:0;background:none;width:100%;padding:0;margin:0}
+#clens2 .lm-search:focus-within{box-shadow:0 0 0 1px var(--ac)}
+#clens2 .lm-search input:focus{outline:none}
+#clens2 .lm-list{padding:4px 8px}
+#clens2 .lm-list .lm-task{width:100%;display:flex;justify-content:flex-start;text-align:left;gap:8px;padding:9px;min-height:57px;margin:2px 0}
+#clens2 .lm-list .lm-task b{display:-webkit-box;white-space:normal;overflow-wrap:anywhere;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#clens2 .lm-list .lm-task small{display:flex;align-items:center;gap:4px;min-width:0;margin-top:3px}
+#clens2 .lm-task.lm-wide b{display:block;overflow:visible}
+#clens2 .lm-list .lm-task svg{flex:none}
+#clens2 .lm-expand{margin:0 10px 5px;padding-bottom:5px;border-bottom:1px solid var(--br)}
+#clens2 .lm-expand .bar{margin:9px 0 2px}
+
+#clens2 .lm-popup{position:fixed;z-index:20;box-shadow:0 5px 24px #0003;background:var(--paper);border:1px solid var(--br);border-radius:12px;width:226px;max-width:calc(100% - 12px);padding:6px;max-height:calc(100vh - 10px);overflow:auto}
+#clens2 .lm-popup button{width:100%;justify-content:flex-start;gap:10px;padding:7px 10px}
+#clens2 .lm-popup hr{border:0;border-top:1px solid var(--br);margin:5px}
+#clens2 .lm-popup .prompt{display:block;padding:6px 10px}
+#clens2 .lm-popup button[aria-pressed=true]{color:var(--ac);font-weight:600;background:var(--tint)}
+#clens2 .lm-alert{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;background:var(--fg);color:var(--paper);z-index:21;padding:7px 12px;border-radius:8px;font-size:12px}
+#clens2 .cl .task-actions{display:flex;gap:5px;align-items:center}
+#clens2 .cl .task-actions .tr{flex:1;min-width:0}
+#clens2 .cl .shortcut-hint{font-size:12px;color:var(--mut);margin-top:8px}
+@container(max-width:355px){#clens2 .lm-head .grip span{display:none}#clens2 .lm-intro{padding-inline:10px}#clens2 .lm-foot{padding-inline:7px}}
 </style>
 <script>
 (()=>{
 const root=document.getElementById('clens2')
 const icons={
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',minus:'M5 12h14',external:'M14 4h6v6M11 13l9-9M10 5H5v14h14v-5',
 home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 model:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
 folder:'M3 5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18',
@@ -388,6 +439,8 @@ const nav=['用量总览','模型分析','项目分析','对话记录','用量�
 
 const smoke=false
 if(smoke)window.addEventListener('error',e=>window.chrome.webview.postMessage("smoke:FAIL "+e.message+' '+e.lineno))
+let hostRole='',shortcutOK=true
+let searchText='',taskOpen='',popup=null,rememberFocus='',renderedScroll='',inComposition=false
 const host=window.chrome.webview,post=x=>host.postMessage(x)
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const pad=n=>String(n).padStart(2,'0'),floor=Math.floor
@@ -399,15 +452,16 @@ const clock=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinu
 const stamp=ms=>ms?new Date(ms).toLocaleString('zh-CN',{hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—'
 const offset=ms=>serial(today)-serial(new Date(ms))
 const sum=(a,k)=>a.reduce((x,y)=>x+y[k],0),rate=a=>sum(a,'c')/Math.max(1,sum(a,'t')-sum(a,'o')),pct=n=>Number.isFinite(n)?(100*n).toFixed(1)+'%':'—',num=n=>n==null?'—':n.toLocaleString('en-US'),fixed=(v,d=2)=>String(+v.toFixed(d))
-const defaults={mode:0,page:0,hourFilter:-1,range:30,start:29,end:0,theme:'dark',unit:1,metrics:[0,5,1,2],tones:[0,1,1,1],appearance:false,scope:0,view:0,metric:0,cut:0,hour:today.getHours(),pin:'',tab:0,chart:0,key:'t',model:-1,project:-1,detail:null,limit:10,turn:-1,focus:0,setting:false,open:false,day:0}
+const defaults={mode:0,page:0,hourFilter:-1,range:30,start:29,end:0,theme:'dark',unit:1,metrics:[0,5,1,2],tones:[0,1,1,1],appearance:false,scope:0,view:0,metric:0,cut:0,hour:today.getHours(),pin:'',peek:'',picker:false,multi:false,tab:0,chart:0,key:'t',model:-1,project:-1,detail:null,limit:10,turn:-1,focus:0,setting:false,open:false,day:0}
 let s={...defaults},trail=[],future=[],data=[],sessions=[],models=[],projects=[],lookup=new Map(),liveData={},ready=false,oldPanel='',maxDay=29,firstYear=year,wire=[],hostView=0
-const prefs=()=>Object.fromEntries(['theme','unit','metrics','tones','tab'].map(k=>[k,s[k]]))
+const prefs=()=>Object.fromEntries(['theme','unit','metrics','tones','tab','multi'].map(k=>[k,s[k]]))
 function applyPrefs(raw){
  try{
  const a=JSON.parse(raw)
  if(['light','dark','auto'].includes(a.theme))s.theme=a.theme
  if([0,1,2].includes(a.unit))s.unit=a.unit
- if([0,1,2,3].includes(a.tab))s.tab=a.tab
+ if([0,1,2].includes(a.tab))s.tab=a.tab
+ if(typeof a.multi==='boolean')s.multi=a.multi
  if(Array.isArray(a.tones)&&a.tones.length===4&&a.tones.every(i=>Number.isInteger(i)&&i>=0&&i<5))s.tones=a.tones
  if(Array.isArray(a.metrics)&&a.metrics.length>0&&a.metrics.length<=5&&a.metrics.every(i=>Number.isInteger(i)&&i>=0&&i<=7))s.metrics=a.metrics
  }catch{}
@@ -439,12 +493,12 @@ function aggregate(rows){
  }
  return [...map.values()].sort((a,b)=>b.at-a.at)
 }
-const current=()=>lookup.get(s.pin||liveData.active)
+const current=()=>lookup.get(s.peek||s.pin||liveData.active)
 const latest=x=>x?.turns.at(-1)
 const ratio=x=>x?.win>0&&x.ctx!=null?x.ctx/x.win:NaN
-const note=()=>s.pin?'锁定的会话已不可用':liveData.unknown?'暂时无法读取会话路由':liveData.active?'正在定位当前会话日志':'当前页面没有可识别的本地会话'
+const note=()=>s.peek?'预览的会话已不可用':s.pin?'锁定的会话已不可用':liveData.unknown?'暂时无法读取会话路由':liveData.active?'正在定位当前会话日志':'当前页面没有可识别的本地会话'
 const empty=t=>`<div class="empty">${t}</div>`
-const pick=()=>`<select aria-label="监控会话" data-change="thread"><option value="" ${!s.pin?'selected':''}>自动跟随</option>${sessions.map(x=>`<option value="${x.id}" ${x.id===s.pin?'selected':''}>${x.n.slice(0,45)} · ${day(x.d)} · ${x.id.slice(-5)}</option>`).join('')}</select>`
+const pick=()=>`<select aria-label="预览会话" data-change="thread"><option value="" ${!s.pin&&!s.peek?'selected':''}>自动跟随</option>${sessions.map(x=>`<option value="${x.id}" ${x.id===(s.peek||s.pin)?'selected':''}>${esc(x.name.slice(0,45))} · ${day(x.d)} · ${x.id.slice(-5)}</option>`).join('')}</select>`
 const turns=x=>x.turns
 const running=x=>!!x&&x.state==='执行中'&&Date.now()-x.at<3600000
 const state=x=>x.state==='执行中'&&!running(x)?'未见结束记录':x.state
@@ -613,13 +667,13 @@ function timePage(){
 
 const threshold=x=>liveData.threshold&&x?.win&&liveData.threshold<=x.win?liveData.threshold:null
 function stats(x){
- if(!x)return empty(note())+pick()
+ if(!x)return empty(note())+(s.mode?btn('picker','选择会话','link'):pick())
  const v=ratio(x),t=latest(x),cap=threshold(x)
  return `<div class="spread"><span class="mut">上下文占用</span><b style="font-size:21px">${pct(v)}</b></div>${Number.isFinite(v)?bar(v,v>.85?'var(--orange)':'var(--ac)','meter'):''}<div class="spread sub"><span>${num(x.ctx)} / ${num(x.win)}</span><span>剩余 ${Number.isFinite(v)?fmt(Math.max(0,x.win-x.ctx),1):'—'}</span></div>`+(cap&&x.ctx!=null?line('距压缩阈值约',fmt(Math.max(0,cap-x.ctx),1)):'')+btn('roundInfo',`${running(x)?'本轮':'最近一轮'}消耗<b>${t?fmt(t.t):'—'}${icon('right',14)}</b>`,'rowstat')+line('会话累计',fmt(x.t))+line('缓存命中率',x.t>x.o?pct(rate([x])):'—')+`<small>最近快照　${stamp(x.ctxAt)}</small>`
 }
-function tasklist(compact=false){
+function tasklist(){
  const list=sessions.slice().sort((a,b)=>Number(running(b))-Number(running(a)))
- return list.slice(0,compact?6:s.limit).map(x=>btn('task:'+x.id,`<div class="grow"><b class="prompt">${x.n}</b><small>${models[x.m]} · ${state(x)} · ${day(x.d)}</small></div>${compact?'':field('Token',fmt(x.t))}<div style="text-align:right"><b>${pct(ratio(x))}</b>${x.win&&x.ctx!=null?bar(ratio(x)):''}</div>`,'tr')).join('')+(!compact&&list.length>s.limit?btn('more','更多任务','link'):'')
+ return list.slice(0,s.limit).map(x=>`<div class="task-actions">${btn('task:'+x.id,`<div class="grow"><b class="prompt">${x.n}</b><small>${models[x.m]} · ${state(x)} · ${day(x.d)}</small></div>${field('Token',fmt(x.t))}<div style="text-align:right"><b>${pct(ratio(x))}</b>${x.win&&x.ctx!=null?bar(ratio(x)):''}</div>`,'tr')}${isMain(x)?ib('menu:'+x.id,'more','会话操作'):''}</div>`).join('')+(list.length>s.limit?btn('more','更多任务','link'):'')
 }
 const windowName=w=>w.mins===10080?'周额度':w.mins%1440===0&&w.mins?w.mins/1440+' 天额度':w.mins%60===0&&w.mins?w.mins/60+' 小时额度':w.mins?w.mins+' 分钟额度':'额度'
 const left=w=>w&&(!w.reset||w.reset>Date.now())?Math.max(0,1-w.used/100):NaN
@@ -637,13 +691,14 @@ function historyPage(){
 }
 function live(){
  const x=current()
- if(!x)return empty(note())
+ if(!x)return empty(note())+(s.peek?btn('returnPeek','结束预览','link'):'')
  const cap=threshold(x)
- return `<div class="spread"><b>${x.n}</b>${btn('lock',icon(s.pin?'check':'pin')+(s.pin?'取消锁定':'锁定会话'),s.pin?'primary':'link')}</div><div class="pair">${card('会话概况',stats(x),`<small>${models[x.m]}</small>`)}${card('Token 构成',line('非缓存输入',num(x.t-x.o-x.c))+line('缓存输入',num(x.c))+line('输出',num(x.o))+line('请求次数',x.r+' 次')+line('压缩记录',x.compact+' 次')+link('direct:'+x.id,'逐轮查看'))}</div>`+(x.trace.length?card('上下文变化',plot(x.trace.map(v=>({l:clock(v.at),v:v.v})),{max:x.win||undefined,cap}),cap?`<small>虚线 · 配置阈值 ${fmt(cap,1)}</small>`:''):'')
+ return `<div class="spread"><b>${x.n}</b><span class="row">${s.peek?btn('returnPeek',icon('back',14)+(s.pin?'回到固定':'回到当前'),'link'):''}${isMain(x)?btn('panelPin:'+x.id,icon('pin',14)+'固定到面板','link')+ib('menu:'+x.id,'more','会话操作'):''}</span></div><div class="pair">${card('会话概况',stats(x),`<small>${models[x.m]}</small>`)}${card('Token 构成',line('非缓存输入',num(x.t-x.o-x.c))+line('缓存输入',num(x.c))+line('输出',num(x.o))+line('请求次数',x.r+' 次')+line('压缩记录',x.compact+' 次')+link('direct:'+x.id,'逐轮查看'))}</div>`+(x.trace.length?card('上下文变化',plot(x.trace.map(v=>({l:clock(v.at),v:v.v})),{max:x.win||undefined,cap}),cap?`<small>虚线 · 配置阈值 ${fmt(cap,1)}</small>`:''):'')
 }
 function dateRange(){
  return tabs('range',['今天','近 7 天','近 30 天','全部','自定义'],[1,7,30,-2,-1].indexOf(s.range))
 }
+const isMain=x=>x?.source==='主任务'&&!x.aux&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(x.id)
 function center(){
 const x=current(),a=scopeFilter(aDay()),rows=by(a),p=s.page
 const count=sessions.filter(running).length
@@ -658,7 +713,7 @@ if(p===0&&(!liveData.hasHome||!sessions.length)){
  const help=liveData.hasHome?'还没有发现本地会话。请在 Codex 中发起一次本地任务，然后重新检查。':'还没有找到 Codex 数据目录。请用自己的账号打开 Codex，创建本地对话后重新检查。'
  main=card('开始使用',empty(help)+btn('rescan','重新检查','primary'))+(a.length?main:'')
 }
-return `<div class="shell"><aside>${side}<div class="watch">${btn('page:5',ring(ratio(x)||0)+`<span><small>${s.pin?'锁定':'当前'}上下文</small><b>${pct(ratio(x))}</b></span>`)}</div></aside><article>${liveData.fail?'<small>存在未读完或无法解析的日志，统计可能不完整</small>':''}${breadcrumb}<div class="spread"><h1>${title}</h1>${extra}</div>${main}</article></div>`}
+return `<div class="shell"><aside>${side}<div class="watch">${btn('page:5',ring(ratio(x)||0)+`<span><small>${s.peek?'预览':s.pin?'固定':'当前'}上下文</small><b>${pct(ratio(x))}</b></span>`)}</div></aside><article>${liveData.fail?'<small>存在未读完或无法解析的日志，统计可能不完整</small>':''}${breadcrumb}<div class="spread"><h1>${title}</h1>${extra}</div>${main}</article></div>`}
 const themes=[
  ['雾紫','#141419','#1e1e26','#292934','#b4a3fe','#664bba'],
  ['石墨灰','#171717','#222222','#2b2b2b','#b6c2d0','#4c5d71'],
@@ -683,7 +738,8 @@ function strip(preview=false){
  const body=(i===0?ring(v||0,18):[5,1,6,7].includes(i)?`<small>${['','累计','','','','本轮','今日','压缩前'][i]}</small>`:icon(['dot','model','db','quota','live','out','cal','clock'][i],15))+values[i]
  return preview?`<span>${body}</span>`:btn('stat:'+i,body,'',`data-tooltip="${metricNames[i]} · ${x?.n||note()}" aria-pressed="${s.focus===i&&s.open}"`)
  }).join('')
- return `<div class="status floating">${preview?'':grab()}${s.pin&&!preview?ib('lock','pin','解锁，恢复自动跟随'):''}<div class="strip">${html}</div>${preview?'':ib('expand',s.open?'up':'down','会话详情')+ib('mode:0','chart','统计中心')+ib('mode:2','panel','监控面板')+ib('mode:3','tray','仅托盘')}</div>`
+ const jump=s.peek?ib('returnPeek','back',s.pin?'回到固定会话':'回到当前会话'):s.pin?ib('lock','pin','取消固定，恢复自动跟随'):''
+ return `<div class="status floating">${preview?'':grab()+jump}<div class="strip">${html}</div>${preview?'':ib('expand',s.open?'up':'down','会话详情')+ib('mode:0','chart','打开统计中心')+ib('mode:2','panel','监控面板')+ib('mode:3','tray','隐藏浮窗')}</div>`
 }
 let anchorState='detached'
 function anchorControl(){
@@ -691,22 +747,119 @@ function anchorControl(){
  const hints={detached:'将状态条吸附到 Codex 窗口，保留会话锁定',attached:'拖动左端点阵可分离状态条',waiting:'请打开或还原 Codex，状态条会自动跟随。点击可立即重试',failed:'无法移动状态条，点击重试'}
  return btn('anchor',(anchorState==='attached'?icon('check',14):'')+labels[anchorState],'link',`aria-live="polite" data-tooltip="${hints[anchorState]}"`)
 }
-function panel(short=false){
- const x=current(),v=latest(x)
- const tab=short?s.focus===5?3:s.focus===3?2:s.focus===6?4:0:s.tab
- const content=tab===0?stats(x):tab===1?tasklist(true):tab===2?quota():tab===3?v?turnInfo(x,v,true):empty('暂无本轮用量'):line('今日 Token',num(sum(perDay(0),'t')))+group(perDay(0),'m').map(o=>line(o.n,fmt(o.v))).join('')
- return `<div class="floating panel"><div class="row">${short?'':grab()}<h2 class="grow prompt" data-tooltip="${x?.n||note()}">${tab===4?'今日用量':x?.n||'未识别会话'}</h2>${x||s.pin?btn('lock',icon(s.pin?'check':'pin',14)+(s.pin?'取消会话锁定':'锁定会话'),'link'):''}${short?ib('expand','x','收起'):ib('mode:1','strip','状态条')+ib('mode:3','tray','仅托盘')}</div>
- <div class="row sub">${x?models[x.m]+' · '+state(x):note()}</div>
- ${short?'':tabs('tab',['会话','任务','额度','本轮'],s.tab)}
- <div class="body" style="margin-top:12px">${content}</div>
- <div class="rule spread">${short?anchorControl():''}${tab===3&&x?btn('latest:'+x.id,'逐轮记录'+icon('right',14),'link'):short?'':`<small>今日 ${fmt(sum(perDay(0),'t'),1)}</small>`}${ib('settings','gear','显示设置')}${btn('mode:0','统计中心 '+icon('out',14),'link active')}</div></div>`
+
+let stableTasks=[],revealTask=false
+const statusDot=x=>running(x)?'<i class="lm-live"></i>':''
+function searchList(multi){
+ const q=searchText.trim().toLocaleLowerCase()
+ const rank=x=>Number(running(x))*2+Number(x.id===liveData.active)
+ // Freeze ordering for this visit. Incoming activity must not move a control under the pointer.
+ const known=new Set(stableTasks)
+ const fresh=sessions.filter(x=>isMain(x)&&!known.has(x.id)).sort((a,b)=>rank(b)-rank(a)||b.at-a.at)
+ for(const x of fresh)stableTasks.push(x.id)
+ const list=stableTasks.map(id=>lookup.get(id)).filter(x=>isMain(x)&&(!q||[x.name,x.project,x.id].some(t=>t?.toLocaleLowerCase().includes(q))))
+ return list.map(x=>{
+  const sel=multi?x.id===taskOpen:x.id===current()?.id
+  const stateLabel=state(x)+(x.id===liveData.active?' · 当前':'')+(x.id===s.pin?' · 固定':'')
+  const txt=`<span class="grow"><b>${x.n}</b><small>${statusDot(x)}<span class="prompt">${projects[x.p]} · ${stateLabel} · ${x.id.slice(-5)}</span></small></span><small>${multi?pct(ratio(x)):day(x.d)}</small>${icon(multi?(sel?'up':'down'):(sel?'check':'right'),14)}`
+  const row=btn((multi?'expandTask:':'preview:')+x.id,txt,'lm-task'+(sel?' sel':'')+(!multi?' lm-wide':''),`data-tooltip="${x.n}" ${multi?'aria-expanded':'aria-pressed'}="${sel}"`)
+  if(!sel||!multi)return row
+  const t=latest(x)
+  return row+`<div class="lm-expand" data-subject="${x.id}">
+   ${Number.isFinite(ratio(x))?bar(ratio(x)):''}
+   <div class="spread"><small>本轮 ${t?fmt(t.t):'—'} · 累计 ${fmt(x.t)}</small>
+    <div class="row">${btn('preview:'+x.id,'概览','link')+btn('peekTurn:'+x.id,'本轮','link')+ib('menu:'+x.id,'more','会话操作')}</div></div></div>`
+ }).join('')||empty(q?'没有匹配的会话':'暂无本地会话')
+}
+function monitor(short=false){
+ const x=current(),t=latest(x),many=!short&&s.multi&&!s.picker
+ const back=s.peek?btn('returnPeek',icon('back',14)+(s.pin?'回到固定':'回到当前'),'link lm-accent'):''
+ const top=`<div class="lm-head"><div class="grip grow" aria-label="拖动监控面板">${logo}<span>Codex Lens</span></div>
+  ${btn('multi',icon(many?'panel':'tasks',14)+(many?'单会话':'多任务'),'link',`aria-pressed="${many}"`)}
+  ${btn('mode:1',icon('minus',14)+'收起','link','data-tooltip="切换到状态条"')}
+  ${ib('menu','more','面板操作')}</div>`
+ let body='',foot=''
+ if(s.picker||many){
+  const title=many?`<b>最近任务</b> <small>${sessions.filter(x=>isMain(x)&&running(x)).length} 个执行中</small>`:btn('picker',icon('back',14)+'返回','link lm-accent')
+  body=`<div class="spread" style="margin:9px 14px 0"><span class="row">${title}</span>${s.picker?btn('follow','跟随当前','link'):'<small>上下文占用</small>'}</div>
+   <label class="lm-search">${icon('search',16)}<input id="lens-find" type="search" autocomplete="off" placeholder="搜索标题、项目或会话编号" aria-label="搜索会话" value="${esc(searchText)}"></label>
+   <div class="lm-scroll lm-list">${searchList(many)}</div>`
+  foot=many?btn('multi',icon('back',14)+'返回单会话','link'):'<small>点击临时查看，图钉固定</small>'
+ }else{
+  const mode=s.peek?'临时查看':s.pin?'已固定':'跟随当前'
+  const name=x?.n||note()
+  const pin=s.pin&&!s.peek?btn('lock',icon('pin',13)+'恢复跟随','lm-flag sel'):x?btn('lock',icon('pin',13)+'固定','lm-flag','data-target="'+x.id+'"'):''
+  const detail=x?statusDot(x)+'<span class="prompt grow">'+esc([state(x),x.model,x.effort].filter(Boolean).join(' · '))+'</span>':'<span class="grow">切换会话</span>'
+  const heads=['概览','本轮','额度']
+  const tab=short?({3:2,5:1,6:3}[s.focus]||0):s.tab
+  const nav=`<div class="lm-nav" role="group" aria-label="监控内容">${heads.map((l,j)=>btn(short?'shortTab:'+[0,5,3][j]:'tab:'+j,l,'',`aria-pressed="${j===tab}"`)).join('')}</div>`
+  const content=tab===0?stats(x):tab===1?(t?turnInfo(x,t,true):empty('暂无本轮用量')):tab===3?line('今日 Token',num(sum(perDay(0),'t')))+group(perDay(0),'m').map(o=>line(o.n,fmt(o.v))).join(''):quota()
+  body=`<div class="lm-intro"><div class="row">
+    ${btn('picker','<span class="prompt">'+name+'</span>'+icon('down',15),'grow lm-title',`data-tooltip="${name} · 选择会话" aria-label="选择会话 · ${name}"`)}${pin}</div>
+    <div class="lm-detail">${detail}<span class="${s.peek||s.pin?'lm-accent':''}">${mode}</span></div></div>${nav}
+    <div class="lm-scroll">${content}</div>`
+  const status=x?projects[x.p]+' · '+x.id.slice(-6):'等待会话'
+  foot=back||(tab===1&&x?btn('latest:'+x.id,'逐轮记录'+icon('out',13),'link lm-accent'):`<small class="prompt">${status}</small>`)
+ }
+ const h=Math.min(short?398:440,screen.availHeight-(short?90:30))
+ const tail=short?anchorControl()+ib('settings','gear','显示设置'):ib('settings','gear','显示设置')+btn('mode:0','统计中心 '+icon('out',14),'link')
+ return `<div class="floating panel lens-monitor" style="height:${h}px">${short?'':top}${body}<div class="lm-foot">${foot}<span class="grow"></span>${tail}</div></div>`
 }
 function refreshSettings(){
- return card('数据刷新',line('账号查询',tabs('policy',['纯本地','智能刷新'],liveData.smart?1:0))+`<p class="sub">${liveData.smart?'查看额度时，如果本地快照超过 5 分钟未更新，将通过已登录的官方 Codex CLI 查询。手动刷新至少间隔 1 分钟，账号历史按需查询并缓存 30 分钟。':'仅使用本机 Codex 数据，不启动账号查询。切换到智能刷新后，查看额度时才会按需通过官方 Codex CLI 联网。'}</p>`+line('已索引会话',num(sessions.length))+line('日志读取异常',num(liveData.fail))+btn('rescan','重新检查日志','link'))
+ return card('数据刷新','<div class="shortcut-hint">'+(shortcutOK?'Ctrl + Alt + Shift + L　显示或隐藏 Lens':'快捷键已被占用，可使用托盘图标显示或隐藏 Lens')+'</div>'+line('账号查询',tabs('policy',['纯本地','智能刷新'],liveData.smart?1:0))+`<p class="sub">${liveData.smart?'查看额度时，如果本地快照超过 5 分钟未更新，将通过已登录的官方 Codex CLI 查询。手动刷新至少间隔 1 分钟，账号历史按需查询并缓存 30 分钟。':'仅使用本机 Codex 数据，不启动账号查询。切换到智能刷新后，查看额度时才会按需通过官方 Codex CLI 联网。'}</p>`+line('已索引会话',num(sessions.length))+line('日志读取异常',num(liveData.fail))+btn('rescan','重新检查日志','link'))
 }
 function settings(){
 return `<div class="config"><div class="spread"><h1>显示与刷新</h1>${btn('settings','完成'+icon('check',15),'primary')}</div>${refreshSettings()}${card('外观',line('主题',tabs('theme',['跟随系统','浅色','深色'],['auto','light','dark'].indexOf(s.theme)))+line('统计数字单位',tabs('unit',['万 / 亿','K / M','完整数字'],s.unit)))}${card('独立配色',tabs('scope',modes,s.scope)+palette(s.scope))}${card('状态条指标',`<div style="display:flex;justify-content:center;padding:15px 0 24px">${strip(true)}</div>${[...s.metrics,...metricNames.map((n,i)=>i).filter(i=>!s.metrics.includes(i))].map(i=>{const j=s.metrics.indexOf(i);return `<div class="tr"><label class="grow"><input type="checkbox" data-change="metric" value="${i}" ${j>=0?'checked':''} ${(j<0&&s.metrics.length>=5)||(j>=0&&s.metrics.length===1)?'disabled':''}>${metricNames[i]}</label>${j>0?ib('up:'+i,'up','上移 '+metricNames[i]):''}${j>=0&&j<s.metrics.length-1?ib('down:'+i,'down','下移 '+metricNames[i]):''}</div>`}).join('')}`,`<small>已选 ${s.metrics.length} / 5</small>`)}<div class="spread">${btn('reset','恢复默认显示','link')}${btn('mode:1','预览状态条'+icon('right'),'link')}${btn('quit','退出 Codex Lens','link')}</div></div>`}
 
+
+function showMenu(id,px,py){
+ const x=lookup.get(id)
+ if(!isMain(x)&&!s.mode)return
+ const subject=isMain(x)?x.id:''
+ popup={id:subject,px,py}
+ if(s.mode===1&&!s.open){s.open=true;s.focus=0;render();requestAnimationFrame(drawMenu)}else drawMenu()
+}
+function hideMenu(){
+ popup=null
+ root.querySelector('.lm-popup')?.remove()
+}
+function drawMenu(){
+ if(!popup)return
+ const {id,px,py}=popup,x=lookup.get(id)
+ if(id&&!isMain(x)){hideMenu();return}
+ root.querySelector('.lm-popup')?.remove()
+ const el=document.createElement('div')
+ el.className='lm-popup'
+ el.setAttribute('aria-label','快捷操作')
+ const item=(action,k,l)=>btn(action,icon(k,15)+l)
+ let out=''
+ if(x){
+  out='<small class="prompt" data-tooltip="'+x.n+'">'+x.n+'</small>'
+  if(s.mode)out+=item('preview:'+id,'live','查看上下文')+item('peekTurn:'+id,'clock','查看本轮消耗')
+  else out+=item('monitor:'+id,'live','查看上下文')+item('latest:'+id,'clock','查看本轮消耗')
+  out+=item('panelPin:'+id,'pin',s.mode&&s.pin===id?'取消固定，恢复跟随':'固定到监控面板')+item('openThread:'+id,'external','在 Codex 中打开')
+ }
+ if(s.mode)out+=(out?'<hr>':'')+item(s.mode===2?'mode:1':'mode:2',s.mode===2?'strip':'panel',s.mode===2?'收起到状态条':'展开监控面板')+item('mode:0','chart','打开统计中心')+item('settings','gear','显示设置')+item('mode:3','tray','隐藏浮窗')
+ el.innerHTML=out
+ root.firstElementChild.append(el)
+ el.style.left=Math.max(5,Math.min(px,innerWidth-el.offsetWidth-6))+'px'
+ el.style.top=Math.max(5,Math.min(py,innerHeight-el.offsetHeight-6))+'px'
+}
+function closeLists(){
+ s.picker=s.multi=false
+ searchText='';taskOpen=''
+}
+function viewTemporary(id){
+ s.peek=id&&id!==(s.pin||liveData.active)?id:''
+}
+function panelBack(){
+ if(popup){hideMenu();return}
+ if(s.picker){route('picker');return}
+ if(s.multi&&s.mode===2){if(taskOpen)route('expandTask',taskOpen);else route('multi');return}
+ if(s.open){if(s.focus)route('shortTab',0);else route('expand');return}
+ if(s.tab&&s.mode===2){route('tab',0);return}
+ if(s.peek){route('returnPeek');return}
+}
 let prevSize='',pending=false
 function resize(){
  if(!s.mode||s.mode===3)return
@@ -717,29 +870,93 @@ function resize(){
  if(size!==prevSize){prevSize=size;post(size)}
 }
 function render(){
- if(!ready)return
+ if(!ready||hostRole==='float'&&!s.mode)return
  if(s.mode===3){oldPanel='other';post('other');return}
- const quotaVisible=(!s.setting&&((s.mode===0&&s.page===7)||(s.mode===1&&s.open&&s.focus===3)||(s.mode===2&&s.tab===2)))
+ const quotaVisible=(!s.setting&&((s.mode===0&&s.page===7)||(s.mode===1&&s.open&&!s.picker&&s.focus===3)||(s.mode===2&&!s.multi&&!s.picker&&s.tab===2)))
  const target=quotaVisible?'quota':'other'
  if(target!==oldPanel){oldPanel=target;post(target)}
  const dark=s.theme==='dark'||(s.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)
  const tone=s.tones[s.setting?s.scope:s.mode]
+ const scrollKey=[s.mode,s.multi,s.picker,s.tab,s.focus,s.peek,s.pin,s.multi||s.picker?'':liveData.active].join('|')
+ const y=scrollKey===renderedScroll?root.querySelector('.lm-scroll')?.scrollTop||0:0
+ renderedScroll=scrollKey
+ const focus=document.activeElement, focusedAction=focus?.dataset?.a,focusedTarget=focus?.dataset?.target
+ const findFocus=focus?.id==='lens-find',cursor=findFocus?[focus.selectionStart,focus.selectionEnd]:null
  const header=`<div class="top"><div class="brand">${logo}Codex Lens</div><div class="modes">${modes.map((m,i)=>btn('mode:'+i,icon(mi[i])+m,'',`aria-pressed="${s.mode===i&&!s.setting}"`)).join('')}</div><div class="tools">${btn('settings',dot('var(--green)')+(liveData.smart?'智能刷新':'纯本地'),'link')}${btn('palette',dot()+'<em style="font-style:normal">'+themes[tone][0]+'</em>','swatch')}${ib('appearance',dark?'sun':'moon','切换深浅色')}${ib('settings','gear','设置')}</div></div>`
- const body=s.mode===0?header+(s.appearance&&!s.setting?palette(0):'')+(s.setting?settings():center()):s.mode===1?strip()+(s.open?panel(true):''):panel()
+ const body=s.mode===0?header+(s.appearance&&!s.setting?palette(0):'')+(s.setting?settings():center()):s.mode===1?strip()+(s.open?monitor(true):''):monitor()
  root.innerHTML=`<div class="cl view${s.mode}" style="${tokens(tone)}color-scheme:${s.theme==='auto'?'light dark':s.theme}">${body}</div>`
  document.body.style.background=getComputedStyle(root.firstElementChild).getPropertyValue('background-color')
  root.querySelectorAll('[data-tooltip]').forEach(el=>el.title=el.dataset.tooltip)
+ const scroller=root.querySelector('.lm-scroll')
+ if(scroller)scroller.scrollTop=y
+ if(revealTask&&scroller){
+  const part=scroller.querySelector('.lm-expand')
+  if(part){
+   const rect=scroller.getBoundingClientRect(),start=part.previousElementSibling.getBoundingClientRect().top
+   const end=part.getBoundingClientRect().bottom
+   if(start<rect.top||end>rect.bottom)scroller.scrollTop+=start-rect.top-4
+  }
+  revealTask=false
+ }
  if(s.mode)resize()
+ drawMenu()
+ const input=root.querySelector('#lens-find')
+ if((findFocus||rememberFocus==='find')&&input){
+  input.focus({preventScroll:true})
+  if(cursor)input.setSelectionRange(...cursor)
+ }else if(focusedAction&&focus.matches(':focus-visible')){
+  Array.from(root.querySelectorAll('button[data-a]')).find(b=>b.dataset.a===focusedAction&&b.dataset.target===focusedTarget)?.focus({preventScroll:true})
+ }
+ rememberFocus=''
 }
 function go(page){Object.assign(s,{origin:0,mode:0,page,hourFilter:-1,model:-1,project:-1,limit:10,detail:null,turn:-1,setting:false,open:false})}
 function mode(i){s.mode=i;s.open=false;s.setting=false;s.appearance=false}
-function route(a,v){
+function route(a,v,target){
  const i=Number(v),old={...s}
+ if(a==='shortcut'){shortcutOK=v!=='unavailable';if(ready)render();return}
+ if(a==='home'){if(s.setting){s.setting=false;render()}return}
+ hideMenu()
+ if(a==='openThread'){
+  if(isMain(lookup.get(v)))post('openThread:'+v)
+  return
+ }
+ if(a==='panelPin'&&isMain(lookup.get(v))){
+  if(hostRole==='center'){post('pin:'+v);return}
+  return route('pin',s.pin===v?'':v)
+ }
+ if(a==='mode'&&i===3){
+  post(hostRole==='center'?'tray':'mode:3');return
+ }
+ if(a==='tray'){post('tray');return}
+ if(a==='mode'&&hostRole==='center'&&i>0){post('mode:'+i);return}
+ if(hostRole==='float'){
+  if(a==='mode'&&i===0){post('center:home');return}
+  if(a==='settings'||a==='preferences'){post('center:preferences:'+s.mode);return}
+  if(a==='latest'||a==='direct'){post('center:'+a+':'+v);return}
+  if(a==='back'||a==='forward'){panelBack();return}
+ }
+ if(a==='lock'&&target&&current()?.id!==target)return
  if(!['tint','palette','appearance'].includes(a))s.appearance=false
  if(['page','model','project','detail','date','monitor','list','direct','latest','calGroup','roundInfo','settings'].includes(a)){trail.push(old);if(trail.length>50)trail.shift();future=[]}
  switch(a){
- case 'preferences':s.scope=s.mode;mode(0);s.setting=true;break
- case 'settings':if(!s.setting){s.scope=s.mode;mode(0);s.setting=true}else{s.setting=false;mode(s.scope)}break
+ case 'pin':s.pin=v||'';s.peek='';closeLists();s.tab=0;mode(2);break
+ case 'multi':stableTasks=[];s.multi=s.picker?true:!s.multi;s.picker=false;taskOpen='';searchText='';break
+ case 'picker':
+  stableTasks=[]
+  if(!s.mode){s.mode=2;s.open=false}
+  s.picker=!s.picker;s.multi=false;searchText='';if(s.picker)rememberFocus='find'
+  break
+ case 'expandTask':revealTask=true;taskOpen=taskOpen===v?'':v;break
+ case 'preview':case 'peekTurn':
+  if(!isMain(lookup.get(v)))return
+  closeLists();viewTemporary(v)
+  if(s.mode===1){s.open=true;s.focus=a==='peekTurn'?5:0}
+  else{s.tab=a==='peekTurn'?1:0;mode(2)}
+  break
+ case 'returnPeek':s.peek='';break
+ case 'follow':s.peek='';s.pin='';closeLists();break
+ case 'preferences':s.scope=i===1||i===2?i:s.mode;mode(0);s.setting=true;break
+ case 'settings':if(!s.setting){s.scope=s.mode;mode(0);s.setting=true}else{s.setting=false;mode(hostRole==='center'?0:s.scope)}break
  case 'policy':post(i?'smart':'local');return
  case 'anchorState':anchorState=v;if(s.mode===1&&s.open)render();return
  case 'refresh':case 'history':case 'rescan':case 'quit':case 'anchor':post(a);return
@@ -767,12 +984,13 @@ function route(a,v){
  case 'palette':if(s.setting){s.tones=[...s.tones];s.tones[s.scope]=(s.tones[s.scope]+1)%5}else s.appearance=!s.appearance;break
  case 'scope':s.scope=i;break
  case 'tint':s.tones=[...s.tones];s.tones[s.setting?s.scope:s.mode]=i;break
- case 'roundInfo':if(!s.mode){const x=current();if(!x)return;go(3);s.detail=x.id;s.turn=x.turns.length-1}else if(s.mode===1){s.focus=5;s.open=true}else s.tab=3;break
- case 'stat':s.open=!s.open||s.focus!==i;s.focus=i;break
+ case 'roundInfo':if(!s.mode){const x=current();if(!x)return;go(3);s.detail=x.id;s.turn=x.turns.length-1}else if(s.mode===1){s.focus=5;s.open=true}else s.tab=1;break
+ case 'shortTab':s.focus=i;break
+ case 'stat':s.picker=false;s.open=!s.open||s.focus!==i;s.focus=i;break
  case 'latest':case 'direct':go(3);s.detail=v;if(a==='latest')s.turn=lookup.get(v).turns.length-1;break
  case 'metric':s.metrics=s.metrics.includes(i)?s.metrics.filter(k=>k!==i):[...s.metrics,i];break
  case 'up':case 'down':{let m=[...s.metrics],j=m.indexOf(i),k=j+(a==='up'?-1:1);[m[j],m[k]]=[m[k],m[j]];s.metrics=m;break}
- case 'mode':mode(i);break
+ case 'mode':if(i===2&&s.mode!==2)stableTasks=[];if(i===1){s.picker=false;searchText=''}mode(i);break
  case 'page':go(i);break
  case 'origin':s.origin=i;s.limit=10;break
  case 'model':go(2);s.origin=old.origin;s.model=i;break
@@ -780,7 +998,7 @@ function route(a,v){
  case 'detail':if(s.page===4){s.range=-1;s.start=lookup.get(v).d;s.end=s.start;s.page=3}s.detail=v;s.turn=-1;break
  case 'list':s.detail=null;break
  case 'turn':s.turn=s.turn===i?-1:i;break
- case 'monitor':s.pin=v;go(5);break
+ case 'monitor':viewTemporary(v);go(5);break
  case 'key':s.key=['t','c','o','r'][i];break
  case 'date':go(3);s.origin=old.origin;s.model=old.model;s.project=old.project;s.range=-1;s.start=i;s.end=i;break
  case 'range':s.hourFilter=-1;s.range=[1,7,30,-2,-1][i];if(s.range!==-1){s.start=s.range===-2?maxDay:s.range-1;s.end=0}s.limit=10;break
@@ -789,13 +1007,19 @@ function route(a,v){
  case 'forward':if(future.length){trail.push(old);s={...future.pop(),...prefs(),pin:s.pin}}break
  case 'clearHour':s.hourFilter=-1;break
  case 'more':s.limit+=10;break
- case 'expand':s.open=!s.open;s.focus=0;break
- case 'lock':s.pin=s.pin?'':liveData.active;break
- case 'task':case 'thread':s.pin=v;s.tab=0;if(!s.mode)go(5);break
+ case 'expand':s.picker=false;s.open=!s.open;s.focus=0;break
+ case 'lock':
+  if(s.peek){s.pin=s.peek;s.peek=''}
+  else s.pin=s.pin?'':liveData.active||''
+  break
+ case 'task':case 'thread':
+  if(!v){s.peek=s.pin=''}else viewTemporary(v)
+  if(!s.mode)go(5);else s.tab=0
+  break
  default:return
  }
- if(s.mode!==hostView||a==='mode'||a==='preferences'){hostView=s.mode;prevSize='';oldPanel='';post('other');post('mode:'+s.mode)}
- if(['unit','theme','appearance','tint','tab','metric','up','down','reset'].includes(a))post('prefs:'+JSON.stringify(prefs()))
+ if(hostRole!=='center'&&(s.mode!==hostView||a==='mode'||a==='preferences')){hostView=s.mode;prevSize='';oldPanel='';post('other');post('mode:'+s.mode)}
+ if(['unit','theme','appearance','tint','tab','multi','metric','up','down','reset'].includes(a))post('prefs:'+JSON.stringify(prefs()))
  if(['page','model','project','detail','date','direct','monitor','latest','calGroup','mode','settings','roundInfo','back'].includes(a))window.scrollTo(0,0)
  render()
 }
@@ -804,12 +1028,51 @@ root.addEventListener('click',e=>{
  if(!b)return
  const [a,v]=b.dataset.a.split(':')
  if(a==='inspect'){show(b);return}
- route(a,v)
+ if(a==='menu'){
+  if(popup){hideMenu();return}
+  const r=b.getBoundingClientRect()
+  showMenu(v||(s.multi||s.picker?'':current()?.id),r.left,r.bottom)
+  return
+ }
+ route(a,v,b.dataset.target)
  if(!e.detail)[...root.querySelectorAll('[data-a]')].find(t=>t.dataset.a===b.dataset.a)?.focus({preventScroll:true})
 })
-root.addEventListener('pointerdown',e=>{if(e.target.closest('.grip')&&e.button===0){e.preventDefault();post('drag:'+Math.round(e.clientX*devicePixelRatio)+':'+Math.round(e.clientY*devicePixelRatio))}})
+root.addEventListener('contextmenu',e=>{
+ if(e.target.closest('input,select,.lm-popup,.msg'))return
+ const action=e.target.closest('[data-a]')?.dataset.a||''
+ const [name,id]=action.split(':')
+ const subject=e.target.closest('[data-subject]')?.dataset.subject
+ const fromCurrent=s.mode?!s.picker&&(s.mode===1||!s.multi):s.page===5
+ const who=subject||(['task','preview','expandTask','detail','menu','monitor'].includes(name)&&id?id:fromCurrent?current()?.id:s.detail)
+ if(!s.mode&&!isMain(lookup.get(who)))return
+ e.preventDefault();showMenu(who,e.clientX,e.clientY)
+})
+root.addEventListener('dblclick',e=>{
+ if(s.mode===1||s.mode===2){
+  if(e.target.closest('button,input,select,.lm-popup,.msg,.grip,a,.lm-list'))return
+  e.preventDefault();route('mode',s.mode===2?1:2)
+ }
+})
+function filterTasks(e){
+ if(e.target.id!=='lens-find')return
+ searchText=e.target.value
+ const list=root.querySelector('.lm-list')
+ if(list){list.innerHTML=searchList(s.multi);list.scrollTop=0}
+}
+root.addEventListener('input',filterTasks)
+root.addEventListener('compositionstart',()=>{inComposition=true})
+root.addEventListener('compositionend',e=>{inComposition=false;filterTasks(e)})
+window.addEventListener('blur',hideMenu)
+root.addEventListener('pointerdown',e=>{if(popup&&!e.target.closest('.lm-popup'))hideMenu();if(e.target.closest('.grip')&&e.button===0){e.preventDefault();post('drag:'+Math.round(e.clientX*devicePixelRatio)+':'+Math.round(e.clientY*devicePixelRatio))}})
 root.addEventListener('change',e=>{if(e.target.dataset.change)route(e.target.dataset.change,e.target.value)})
-root.addEventListener('keydown',e=>{
+window.addEventListener('keydown',e=>{
+ if(e.isComposing)return
+ if(e.key==='Escape'&&popup){hideMenu();return}
+ if(e.key==='Escape'&&s.mode){
+  if(e.target.id==='lens-find'&&e.target.value)return
+  e.preventDefault();panelBack();return
+ }
+ if(e.key==='Escape'&&s.peek&&s.page===5&&!s.setting){route('returnPeek');return}
  if(e.key==='Escape'){if(s.setting)route('settings');else if(s.appearance)route('palette');else if(s.open)route('expand');else if(s.detail||s.model>=0||s.project>=0)route('back')}
  if(e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();route(e.key==='ArrowLeft'?'back':'forward')}
 })
@@ -830,7 +1093,8 @@ function check(){
  let done=0
  try{
   const test=(a,v)=>{route(a,v);if(!root.innerText.trim()||root.innerText.includes('NaN%'))throw new Error(a);done++}
-  for(let i=0;i<8;i++)test('page',i)
+  for(let i=0;i<nav.length;i++)test('page',i)
+  if(nav.length!==8||!root.innerText.includes('账号额度'))throw Error('navigation')
   test('page',1);test('range',1)
   for(let i=0;i<sources.length;i++)test('origin',i)
   test('origin',0)
@@ -850,7 +1114,51 @@ function check(){
    if(s.pin!==pin)throw new Error('anchor changed pin')
   }
   if(pin){test('lock');if(s.pin)throw new Error('unlock')}
-  test('mode',2);test('tab',3);test('mode',0)
+  s.peek=''
+  test('mode',2)
+  const snapshot=liveData,originalPin=s.pin
+  const a='00000000-0000-4000-8000-000000000001',b='00000000-0000-4000-8000-000000000002'
+  const mock=id=>({id,source:'主任务',name:'测试',turns:[],samples:[],at:Date.now(),model:'测试',project:'测试'})
+  load([...wire,mock(a),mock(b)])
+  liveData={...snapshot,active:a,cli:true}
+  s.pin=''
+  for(let j=0;j<3;j++){
+   test('tab',j)
+   const row=root.querySelector('.lm-nav')
+   if(!row||row.children.length!==3||row.querySelector('[aria-pressed=true]')?.dataset.a!=='tab:'+j||row.scrollWidth>row.clientWidth+1)throw Error('panel tab '+j)
+  }
+  test('tab',0)
+  test('picker');test('preview',b)
+  if(current()?.id!==b||s.pin||!s.peek)throw Error('preview changed pin')
+  test('returnPeek')
+  test('lock');test('picker');test('preview',b)
+  if(current()?.id!==b||s.pin!==a)throw Error('lost pin')
+  test('returnPeek');if(current()?.id!==a)throw Error('return pin')
+  test('lock')
+  test('multi')
+  const order=stableTasks.join('|')
+  liveData.active=b;render()
+  if(order!==stableTasks.join('|'))throw Error('moving task list')
+  liveData.active=a
+  test('expandTask',b)
+  if(!root.querySelector('.lm-expand [data-a="peekTurn:'+b+'"]'))throw Error('multi usage')
+  test('peekTurn',b)
+  if(current()?.id!==b||s.tab!==1||s.multi)throw Error('preview turn')
+  test('returnPeek');test('tab',0)
+  showMenu(a,20,10)
+  if(!root.querySelector('.lm-popup [data-a^="openThread:"]'))throw Error('task menu')
+  panelBack()
+  test('mode',1);test('expand');test('shortTab',5)
+  if(root.querySelector('.lm-nav [aria-pressed=true]')?.dataset.a!=='shortTab:5')throw Error('strip turn')
+  test('mode',2)
+  liveData.active=b;render()
+  if(current()?.id!==b)throw Error('follow')
+  test('lock');liveData.active=a;render()
+  if(current()?.id!==b)throw Error('pin')
+  test('lock');liveData.active=null;render()
+  if(current())throw Error('unknown session')
+  liveData=snapshot;load(wire);s.pin=originalPin
+  test('mode',0)
   post('smoke:OK pages='+done+' sessions='+sessions.length+' requests='+data.length+' active='+!!lookup.get(liveData.active))
  }catch(e){reportError(e.message)}
 }
@@ -858,14 +1166,15 @@ let smokeStarted=false
 host.addEventListener('message',e=>{
  const m=e.data
  if(typeof m==='string'){
-  if(m.startsWith('prefs:')){applyPrefs(m.slice(6));return}
+  if(m.startsWith('host:')){hostRole=m.slice(5);return}
+  if(m.startsWith('prefs:')){const multi=s.multi;applyPrefs(m.slice(6));if(s.picker)s.multi=multi;if(ready)render();return}
   route(...m.split(':'));return
  }
  if(m.type!=='sync')return
  if(m.rows)wire=m.rows
  if(m.rows||offset(today)!==0)load(wire)
  liveData={...liveData,...m};ready=true
- if(document.activeElement?.matches('select,input[type=date]')&&!smoke)pending=true
+ if((inComposition||document.activeElement?.matches('select,input[type=date]'))&&!smoke)pending=true
  else render()
  if(smoke&&!smokeStarted){smokeStarted=true;setTimeout(check,250)}
 })
